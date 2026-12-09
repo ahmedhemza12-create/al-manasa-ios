@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1007124070567",
+    "project_id": "alam-abu-skhair",
+    "storage_bucket": "alam-abu-skhair.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1007124070567:android:03c84a05b1f070f0af9b82",
+        "android_client_info": {
+          "package_name": "com.aistudio.abisukhayrsports.krmxvp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1007124070567-0nfh0i0j69n0st1qhia4biikjfdfqlq8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.abisukhayrsports.krmxvp",
+            "certificate_hash": "8a643b11ae7a4f554645133369d0ddf68cdda3f1"
+          }
+        },
+        {
+          "client_id": "1007124070567-99l5ujlr1pufv15913ku3ts8lchitjmi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZt87CMpHjz5k9fi3zoRWrJ1kFbHARVcs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1007124070567-99l5ujlr1pufv15913ku3ts8lchitjmi.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
