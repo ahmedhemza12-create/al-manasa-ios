@@ -11,6 +11,8 @@
 *{box-sizing:border-box;font-family:system-ui}
 body{margin:0;background:#0A1628;color:#fff;padding-bottom:85px}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:16px}
+.user-info{display:flex;align-items:center;gap:8px;font-size:13px}
+.user-info img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #D4AF37}
 .bell{position:relative;font-size:24px;cursor:pointer;background:none;border:none}
 .bell-badge{position:absolute;top:-4px;left:-4px;background:#E53935;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:10px}
 .hero{margin:16px;padding:20px;background:linear-gradient(135deg,#0A1628,#122A4D);border:1px solid rgba(212,175,55,.55);border-radius:22px;text-align:center}
@@ -32,6 +34,7 @@ body{margin:0;background:#0A1628;color:#fff;padding-bottom:85px}
 .setting{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #223}
 .btn-gold{background:#D4AF37;color:#0A1628;border:none;padding:10px 16px;border-radius:12px;font-weight:800;width:100%;margin-top:12px}
 .btn-blue{background:#1A3A5E;color:#fff;border:1px solid #D4AF37;padding:10px 16px;border-radius:12px;font-weight:800;width:100%;margin-top:8px}
+.btn-google{background:#fff;color:#000;border:none;padding:14px 16px;border-radius:14px;font-weight:800;width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
 input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #2A4A73;background:#0A1628;color:#fff}
 .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .team-card{background:#1A3A5E;border-radius:16px;padding:14px;text-align:center;cursor:pointer}
@@ -61,12 +64,25 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 .tab{display:flex;gap:8px;margin-top:10px}
 .tab button{flex:1;background:#1A3A5E;color:#fff;border:none;padding:10px;border-radius:12px;font-weight:800}
 .tab button.active{background:#D4AF37;color:#0A1628}
+.login-screen{position:fixed;top:0;left:0;right:0;bottom:0;background:#0A1628;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.login-screen.hidden{display:none}
 </style>
 </head>
 <body>
+
+<!-- شاشة تسجيل الدخول -->
+<div id="loginScreen" class="login-screen">
+<img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37">
+<h1 style="margin:16px 0 8px">أبي صخير الرياضية</h1>
+<p style="color:#B0B0B0;line-height:1.6">سجل دخول بحساب Google<br>حتى تكدر تضيف فرق ولاعبين ومدربين</p>
+<button class="btn-google" onclick="loginWithGoogle()"><span style="font-size:20px">G</span> تسجيل الدخول بـ Google</button>
+<div id="loginMsg" style="margin-top:12px;color:#FFD700;font-size:13px"></div>
+<p style="font-size:12px;color:#666;margin-top:20px">بالدخول انت توافق على شروط التطبيق</p>
+</div>
+
 <div class="topbar">
 <button class="bell" onclick="openNews()">🔔<span class="bell-badge" id="newsCount">•</span></button>
-<b>أبي صخير الرياضية</b>
+<div class="user-info" id="userInfo"><span>ضيف</span></div>
 <img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid #D4AF37">
 </div>
 
@@ -77,7 +93,6 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 </div>
 </div>
 
-<!-- اضافة لاعب -->
 <div id="addPlayerModal" class="modal" onclick="if(event.target==this) closeAddPlayer()">
 <div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">➕ اضافة لاعب</h3><button onclick="closeAddPlayer()" style="background:none;border:none;color:#fff;font-size:20px">✕</button></div>
@@ -94,7 +109,6 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 </div>
 </div>
 
-<!-- اضافة مدرب -->
 <div id="addCoachModal" class="modal" onclick="if(event.target==this) closeAddCoach()">
 <div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🧑‍🏫 اضافة مدرب</h3><button onclick="closeAddCoach()" style="background:none;border:none;color:#fff;font-size:20px">✕</button></div>
@@ -111,7 +125,6 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 </div>
 </div>
 
-<!-- تفاصيل الفريق -->
 <div id="teamDetailModal" class="modal" onclick="if(event.target==this) closeTeamDetail()">
 <div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0" id="teamDetailTitle">الفريق</h3><button onclick="closeTeamDetail()" style="background:none;border:none;color:#fff;font-size:20px">✕</button></div>
@@ -163,12 +176,14 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 <div id="page-settings" class="page">
 <div class="section"><h2>⚙️ الإعدادات</h2>
 <div class="card">
+<div id="profileBox"></div>
 <div class="setting"><span>الإشعارات</span><span>✅ مفعل</span></div>
 <div class="setting"><span>اللغة</span><span>العربية</span></div>
 <div class="setting"><span>الوضع</span><span>ليلي</span></div>
 <div class="setting"><span>النسخة</span><span>1.0.0</span></div>
 <div class="setting"><span>المشروع</span><span>almanasa-75ae9</span></div>
 <button class="btn-gold" onclick="location.reload()">تحديث البيانات</button>
+<button class="btn-blue" onclick="logout()">🚪 تسجيل خروج</button>
 </div>
 <div class="card">
 <b>🛡️ لوحة الادمن - موافقات</b><br><span style="color:#B0B0B0;font-size:13px">هاي بس الك تظهر</span>
@@ -191,18 +206,47 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script>
 const firebaseConfig = {
-  apiKey: "PUT_YOUR_API_KEY_HERE",
+  apiKey: "AIzaSyDq-InZSuV_KyUWXKc3Hh1LGPfCg4DqJcA",
   authDomain: "almanasa-75ae9.firebaseapp.com",
   projectId: "almanasa-75ae9",
   storageBucket: "almanasa-75ae9.firebasestorage.app",
   messagingSenderId: "116207646306",
-  appId: "1:116207646306:ios:53a4b8945d0bff"
+  appId: "1:116207646306:ios:53a4b8945d0bff1200433b"
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-let tempPhoto="", tempCoachPhoto="", currentTeam="";
+const auth = firebase.auth();
+let tempPhoto="", tempCoachPhoto="", currentTeam="", currentUser=null;
+function requireLogin(){
+  if(!currentUser){ alert("سجل دخول بـ Google اولاً"); document.getElementById('loginScreen').classList.remove('hidden'); return false; }
+  return true;
+}
+async function loginWithGoogle(){
+  const msg=document.getElementById('loginMsg');
+  msg.innerText="جاري فتح Google...";
+  try{
+    const provider=new firebase.auth.GoogleAuthProvider();
+    let result;
+    try{ result=await auth.signInWithPopup(provider); }catch(e){ await auth.signInWithRedirect(provider); return; }
+    currentUser=result.user;
+    document.getElementById('loginScreen').classList.add('hidden');
+    updateUserUI();
+  }catch(e){ msg.innerText="❌ الخطأ: "+e.message; }
+}
+function logout(){ auth.signOut().then(()=>{ currentUser=null; document.getElementById('loginScreen').classList.remove('hidden'); }); }
+function updateUserUI(){
+  if(!currentUser) return;
+  document.getElementById('userInfo').innerHTML="<img src='"+(currentUser.photoURL||"https://via.placeholder.com/32")+"'><span>"+(currentUser.displayName||"مستخدم")+"</span>";
+  document.getElementById('profileBox').innerHTML="<div style='display:flex;gap:10px;align-items:center;padding-bottom:10px'><img src='"+(currentUser.photoURL||"https://via.placeholder.com/50")+"' style='width:50px;height:50px;border-radius:50%;object-fit:cover;border:1px solid #D4AF37'><div><b>"+(currentUser.displayName||"مستخدم")+"</b><br><span style='font-size:12px;color:#B0B0B0'>"+(currentUser.email||"")+"</span></div></div>";
+}
+auth.onAuthStateChanged((user)=>{
+  if(user){ currentUser=user; document.getElementById('loginScreen').classList.add('hidden'); updateUserUI(); }
+  else { document.getElementById('loginScreen').classList.remove('hidden'); }
+});
+auth.getRedirectResult().then((res)=>{ if(res && res.user){ currentUser=res.user; document.getElementById('loginScreen').classList.add('hidden'); updateUserUI(); } }).catch(()=>{});
 function showPage(name,btn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
@@ -212,9 +256,9 @@ function showPage(name,btn){
 }
 function openNews(){ document.getElementById('newsModal').classList.add('open'); loadNews(); document.getElementById('newsCount').style.display='none'; }
 function closeNews(){ document.getElementById('newsModal').classList.remove('open'); }
-function openAddPlayer(team){ if(team){ document.getElementById('pTeam').value=team; document.getElementById('playerTeamLabel').innerText=team; } document.getElementById('addPlayerModal').classList.add('open'); }
+function openAddPlayer(team){ if(!requireLogin()) return; if(team){ document.getElementById('pTeam').value=team; document.getElementById('playerTeamLabel').innerText=team; } document.getElementById('addPlayerModal').classList.add('open'); }
 function closeAddPlayer(){ document.getElementById('addPlayerModal').classList.remove('open'); }
-function openAddCoach(team){ if(team){ document.getElementById('cTeam').value=team; document.getElementById('coachTeamLabel').innerText=team; } document.getElementById('addCoachModal').classList.add('open'); }
+function openAddCoach(team){ if(!requireLogin()) return; if(team){ document.getElementById('cTeam').value=team; document.getElementById('coachTeamLabel').innerText=team; } document.getElementById('addCoachModal').classList.add('open'); }
 function closeAddCoach(){ document.getElementById('addCoachModal').classList.remove('open'); }
 function openAddPlayerForTeam(){ closeTeamDetail(); openAddPlayer(currentTeam); }
 function openAddCoachForTeam(){ closeTeamDetail(); openAddCoach(currentTeam); }
@@ -273,7 +317,7 @@ async function loadNews(){
     if(snap.empty) snap=await db.collection("news").limit(20).get();
     if(snap.empty){ el.innerHTML="لا توجد أخبار حالياً"; return; }
     el.innerHTML=snap.docs.map(d=>{ const x=d.data(); return "<div class='news-item'><b>"+(x.title||"خبر")+"</b><span>"+(x.description||x.content||"").slice(0,150)+"</span></div>"; }).join("");
-  }catch(e){ el.innerHTML="تعذر تحميل الأخبار"; }
+  }catch(e){ el.innerHTML="تعذر تحميل الأخبار - "+e.message; }
 }
 async function loadMatches(){
   const els=[document.getElementById('matches-home'),document.getElementById('matches-all')];
@@ -320,6 +364,7 @@ async function loadCoaches(){
   }catch(e){ el.innerHTML="تعذر تحميل المدربين"; }
 }
 async function addPlayerRequest(){
+  if(!requireLogin()) return;
   const name=document.getElementById('pName').value.trim();
   const number=document.getElementById('pNumber').value.trim();
   const age=document.getElementById('pAge').value.trim();
@@ -331,13 +376,14 @@ async function addPlayerRequest(){
   if(!team){ msg.innerText="❌ اكتب اسم الفريق"; return; }
   msg.innerText="جاري ارسال الطلب...";
   try{
-    await db.collection("PlayerRequests").add({name:name,number:number||"-",age:age||"-",team:team,position:position,photo:tempPhoto,status:"pending",createdAt:new Date()});
+    await db.collection("PlayerRequests").add({name:name,number:number||"-",age:age||"-",team:team,position:position,photo:tempPhoto,status:"pending",createdAt:new Date(),userName:currentUser.displayName||"",userEmail:currentUser.email||"",userPhoto:currentUser.photoURL||""});
     msg.innerText="✅ تم ارسال طلبك، انتظر موافقة الادمن";
     document.getElementById('pName').value=""; document.getElementById('pNumber').value=""; document.getElementById('pAge').value=""; document.getElementById('pTeam').value=""; tempPhoto=""; document.getElementById('photoPreview').src="https://via.placeholder.com/90?text=MS"; document.getElementById('pFile').value="";
     setTimeout(()=>{ closeAddPlayer(); msg.innerText=""; },1300);
-  }catch(e){ msg.innerText="❌ صار خطأ"; }
+  }catch(e){ msg.innerText="❌ الخطأ: "+e.message; }
 }
 async function addCoachRequest(){
+  if(!requireLogin()) return;
   const name=document.getElementById('cName').value.trim();
   const age=document.getElementById('cAge').value.trim();
   const team=document.getElementById('cTeam').value.trim();
@@ -349,11 +395,11 @@ async function addCoachRequest(){
   if(!team){ msg.innerText="❌ اكتب اسم الفريق"; return; }
   msg.innerText="جاري ارسال الطلب...";
   try{
-    await db.collection("CoachRequests").add({name:name,age:age||"-",team:team,exp:exp||"-",style:style,photo:tempCoachPhoto,status:"pending",createdAt:new Date()});
+    await db.collection("CoachRequests").add({name:name,age:age||"-",team:team,exp:exp||"-",style:style,photo:tempCoachPhoto,status:"pending",createdAt:new Date(),userName:currentUser.displayName||"",userEmail:currentUser.email||""});
     msg.innerText="✅ تم ارسال طلبك، انتظر موافقة الادمن";
     document.getElementById('cName').value=""; document.getElementById('cAge').value=""; document.getElementById('cTeam').value=""; document.getElementById('cExp').value=""; tempCoachPhoto=""; document.getElementById('coachPhotoPreview').src="https://via.placeholder.com/90?text=C"; document.getElementById('cFile').value="";
     setTimeout(()=>{ closeAddCoach(); msg.innerText=""; },1300);
-  }catch(e){ msg.innerText="❌ صار خطأ"; }
+  }catch(e){ msg.innerText="❌ الخطأ: "+e.message; }
 }
 async function loadTournaments(){
   const el=document.getElementById('tournaments');
@@ -365,16 +411,17 @@ async function loadTournaments(){
   }catch(e){ el.innerHTML="<div class='match'><b>دوري البصرة</b><span>البطولة الرئيسية</span></div>"; }
 }
 async function addTeamRequest(){
+  if(!requireLogin()) return;
   const name=document.getElementById('teamName').value.trim();
   const city=document.getElementById('teamCity').value.trim();
   const phone=document.getElementById('teamPhone').value.trim();
   const msg=document.getElementById('teamMsg');
   if(!name){ msg.innerText="اكتب اسم الفريق اولاً"; return; }
   try{
-    await db.collection("TeamRequests").add({name:name,city:city||"البصرة",phone:phone||"",status:"pending",createdAt:new Date()});
+    await db.collection("TeamRequests").add({name:name,city:city||"البصرة",phone:phone||"",status:"pending",createdAt:new Date(),userName:currentUser.displayName||"",userEmail:currentUser.email||""});
     msg.innerText="✅ تم ارسال طلبك، انتظر موافقة الادمن";
     document.getElementById('teamName').value=""; document.getElementById('teamCity').value=""; document.getElementById('teamPhone').value="";
-  }catch(e){ msg.innerText="صار خطأ، حاول مرة ثانية"; }
+  }catch(e){ msg.innerText="❌ الخطأ: "+e.message; }
 }
 async function showPendingAll(){
   const code=document.getElementById('adminCode').value;
@@ -387,15 +434,15 @@ async function showPendingAll(){
     const snapT=await db.collection("TeamRequests").where("status","==","pending").get();
     let html="<b>👤 طلبات اللاعبين ("+snapP.size+")</b><br>";
     if(snapP.empty) html+="لا توجد طلبات لاعبين<br><br>";
-    else html+=snapP.docs.map(d=>{ const x=d.data(); return "<div class='pending-card'><img src='"+(x.photo||"")+"'><div style='flex:1'><b>"+x.name+" - رقم "+x.number+"</b><br><span style='font-size:12px;color:#B0B0B0'>"+x.position+" - "+x.team+" - "+x.age+" سنة</span></div><button onclick=\"approvePlayer('"+d.id+"')\" style='background:#D4AF37;border:none;padding:8px 10px;border-radius:10px;font-weight:800'>✅</button> <button onclick=\"rejectPlayer('"+d.id+"')\" style='background:#444;border:none;color:#fff;padding:8px 10px;border-radius:10px'>❌</button></div>"; }).join("");
+    else html+=snapP.docs.map(d=>{ const x=d.data(); return "<div class='pending-card'><img src='"+(x.photo||"")+"'><div style='flex:1'><b>"+x.name+" - رقم "+x.number+"</b><br><span style='font-size:12px;color:#B0B0B0'>"+x.position+" - "+x.team+" - "+x.age+" سنة</span><br><span style='font-size:11px;color:#FFD700'>من: "+(x.userName||x.userEmail||"مستخدم")+"</span></div><button onclick=\"approvePlayer('"+d.id+"')\" style='background:#D4AF37;border:none;padding:8px 10px;border-radius:10px;font-weight:800'>✅</button> <button onclick=\"rejectPlayer('"+d.id+"')\" style='background:#444;border:none;color:#fff;padding:8px 10px;border-radius:10px'>❌</button></div>"; }).join("");
     html+="<br><b>🧑‍🏫 طلبات المدربين ("+snapC.size+")</b><br>";
     if(snapC.empty) html+="لا توجد طلبات مدربين<br><br>";
-    else html+=snapC.docs.map(d=>{ const x=d.data(); return "<div class='pending-card'><img src='"+(x.photo||"")+"'><div style='flex:1'><b>"+x.name+"</b><br><span style='font-size:12px;color:#B0B0B0'>"+x.style+" - "+x.team+" - "+x.age+" سنة</span></div><button onclick=\"approveCoach('"+d.id+"')\" style='background:#D4AF37;border:none;padding:8px 10px;border-radius:10px;font-weight:800'>✅</button> <button onclick=\"rejectCoach('"+d.id+"')\" style='background:#444;border:none;color:#fff;padding:8px 10px;border-radius:10px'>❌</button></div>"; }).join("");
+    else html+=snapC.docs.map(d=>{ const x=d.data(); return "<div class='pending-card'><img src='"+(x.photo||"")+"'><div style='flex:1'><b>"+x.name+"</b><br><span style='font-size:12px;color:#B0B0B0'>"+x.style+" - "+x.team+" - "+x.age+" سنة</span><br><span style='font-size:11px;color:#FFD700'>من: "+(x.userName||x.userEmail||"مستخدم")+"</span></div><button onclick=\"approveCoach('"+d.id+"')\" style='background:#D4AF37;border:none;padding:8px 10px;border-radius:10px;font-weight:800'>✅</button> <button onclick=\"rejectCoach('"+d.id+"')\" style='background:#444;border:none;color:#fff;padding:8px 10px;border-radius:10px'>❌</button></div>"; }).join("");
     html+="<br><b>👥 طلبات الفرق ("+snapT.size+")</b><br>";
     if(snapT.empty) html+="لا توجد طلبات فرق";
-    else html+=snapT.docs.map(d=>{ const x=d.data(); return "<div style='padding:10px 0;border-bottom:1px solid #223'><b>"+x.name+"</b> - "+x.city+"<br><button onclick=\"approveTeam('"+d.id+"','"+x.name+"','"+x.city+"')\" style='background:#D4AF37;border:none;padding:8px 12px;border-radius:10px;font-weight:800;margin-top:6px'>✅ قبول</button> <button onclick=\"rejectTeam('"+d.id+"')\" style='background:#444;border:none;color:#fff;padding:8px 12px;border-radius:10px;margin-top:6px'>❌ رفض</button></div>"; }).join("");
+    else html+=snapT.docs.map(d=>{ const x=d.data(); return "<div style='padding:10px 0;border-bottom:1px solid #223'><b>"+x.name+"</b> - "+x.city+"<br><span style='font-size:11px;color:#FFD700'>من: "+(x.userName||x.userEmail||"مستخدم")+"</span><br><button onclick=\"approveTeam('"+d.id+"','"+x.name+"','"+x.city+"')\" style='background:#D4AF37;border:none;padding:8px 12px;border-radius:10px;font-weight:800;margin-top:6px'>✅ قبول</button> <button onclick=\"rejectTeam('"+d.id+"')\" style='background:#444;border:none;color:#fff;padding:8px 12px;border-radius:10px;margin-top:6px'>❌ رفض</button></div>"; }).join("");
     list.innerHTML=html;
-  }catch(e){ list.innerHTML="تعذر تحميل الطلبات"; }
+  }catch(e){ list.innerHTML="تعذر تحميل الطلبات - "+e.message; }
 }
 async function approvePlayer(id){
   const doc=await db.collection("PlayerRequests").doc(id).get(); const x=doc.data();
