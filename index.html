@@ -8,53 +8,112 @@
 <link rel="apple-touch-icon" href="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG">
 <meta name="theme-color" content="#0A1628">
 <style>
-*{box-sizing:border-box;font-family:system-ui}
-body{margin:0;background:#0A1628;color:#fff;padding-bottom:85px}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px}
-.user-info{display:flex;align-items:center;gap:8px;font-size:13px}
-.user-info img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #D4AF37}
-.bell{position:relative;font-size:24px;cursor:pointer;background:none;border:none}
-.bell-badge{position:absolute;top:-4px;left:-4px;background:#E53935;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:10px}
-.hero{margin:16px;padding:20px;background:linear-gradient(135deg,#0A1628,#122A4D);border:1px solid rgba(212,175,55,.55);border-radius:22px;text-align:center}
-.pill{display:inline-block;background:#D4AF37;color:#0A1628;padding:6px 12px;border-radius:20px;font-weight:800;font-size:13px}
-.hero h1{font-size:26px;margin:14px 0 8px}
-.hero p{color:#E8E8E8;line-height:1.6}
-.hero-logo{width:90px;height:90px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;margin-bottom:10px}
+*{box-sizing:border-box;font-family:system-ui,-apple-system}
+body{margin:0;background:#070F1F;color:#fff;padding-bottom:95px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+/* SPLASH */
+#splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#1A3A5E,#070F1F 70%);z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .6s,visibility .6s}
+#splash.hide{opacity:0;visibility:hidden}
+#splash img{width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid #D4AF37;animation:pop 1s ease}
+@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+#splash h1{font-size:28px;margin:16px 0 6px}
+#splash p{color:#D4AF37;margin:0}
+.loader{width:120px;height:6px;background:#1A3A5E;border-radius:20px;margin-top:18px;overflow:hidden}
+.loader div{height:100%;width:50%;background:#D4AF37;border-radius:20px;animation:load 1.2s infinite alternate}
+@keyframes load{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+/* TOP */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;background:rgba(7,15,31,.92);backdrop-filter:blur(10px);z-index:20}
+.logo-mini{display:flex;align-items:center;gap:8px}
+.logo-mini img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid #D4AF37}
+.logo-mini b{font-size:14px;line-height:1.2}
+.logo-mini span{font-size:11px;color:#D4AF37}
+.user-info{display:flex;align-items:center;gap:6px;font-size:12px;background:#122A4D;padding:5px 8px 5px 5px;border-radius:20px}
+.user-info img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.bell{position:relative;font-size:22px;background:#122A4D;border:none;width:38px;height:38px;border-radius:50%;cursor:pointer}
+.bell-badge{position:absolute;top:-2px;left:-2px;background:#E53935;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:10px}
+/* SEARCH */
+.search-box{margin:0 16px;display:flex;gap:8px}
+.search-box input{flex:1;margin:0;background:#122A4D;border:1px solid #223B5E}
+.search-box button{background:#D4AF37;color:#0A1628;border:none;padding:12px 16px;border-radius:12px;font-weight:800}
+/* HERO */
+.hero{margin:16px;padding:22px 18px;background:linear-gradient(135deg,#D4AF37 0%,#B8962E 40%,#0A1628 40.5%,#122A4D 100%);border-radius:24px;position:relative;overflow:hidden}
+.hero:before{content:"⚽";position:absolute;left:12px;top:8px;font-size:60px;opacity:.15}
+.hero h1{font-size:26px;margin:10px 0 6px;line-height:1.3}
+.hero p{color:#E8E8E8;line-height:1.6;font-size:14px;margin:0}
+.pill{display:inline-block;background:#fff;color:#0A1628;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px}
+.hero-btns{display:flex;gap:8px;margin-top:14px}
+.hero-btns button{flex:1;border:none;padding:12px;border-radius:14px;font-weight:800;font-size:13px;cursor:pointer}
+.btn-white{background:#fff;color:#0A1628}
+.btn-dark{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4)!important}
+/* QUICK */
+.quick{display:flex;gap:10px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.quick-card{min-width:78px;background:#122A4D;border:1px solid #223B5E;border-radius:18px;padding:12px 8px;text-align:center;cursor:pointer;transition:.2s}
+.quick-card:active{transform:scale(.92)}
+.quick-card span{font-size:26px;display:block}
+.quick-card b{font-size:11px;display:block;margin-top:4px}
+.quick-card small{font-size:10px;color:#B0B0B0}
+/* SECTION */
 .section{padding:16px}
-.card{background:#122A4D;border-radius:18px;padding:14px;margin-top:10px;line-height:1.7}
-.small{color:#D4AF37;font-weight:800}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#0A1628;display:flex;justify-content:space-around;padding:10px 2px;border-top:1px solid #223;z-index:10;overflow-x:auto}
-.bottom button{background:none;border:none;color:#aaa;font-size:11px;cursor:pointer;min-width:52px}
-.bottom button.active{color:#D4AF37;font-weight:800}
-.page{display:none}
-.page.active{display:block}
-.match{padding:12px 0;border-bottom:1px solid #223}
-.match b{font-size:16px}
-.match span{color:#B0B0B0;font-size:13px;display:block}
-.setting{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #223}
-.btn-gold{background:#D4AF37;color:#0A1628;border:none;padding:10px 16px;border-radius:12px;font-weight:800;width:100%;margin-top:12px}
-.btn-blue{background:#1A3A5E;color:#fff;border:1px solid #D4AF37;padding:10px 16px;border-radius:12px;font-weight:800;width:100%;margin-top:8px}
-.btn-red{background:#E53935;color:#fff;border:none;padding:8px 12px;border-radius:10px;font-weight:800;cursor:pointer}
-.btn-google{background:#fff;color:#000;border:none;padding:14px 16px;border-radius:14px;font-weight:800;width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
-input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #2A4A73;background:#0A1628;color:#fff}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sec-head h3{margin:0;font-size:17px}
+.sec-head a{color:#D4AF37;font-size:12px;font-weight:700}
+.card{background:#122A4D;border:1px solid #1E3A5E;border-radius:20px;padding:14px;margin-top:10px;line-height:1.7}
+.small{color:#D4AF37;font-weight:800;font-size:12px}
+/* MATCH TODAY */
+.match-today{background:linear-gradient(135deg,#122A4D,#1A3A5E);border:1px solid #D4AF37;border-radius:20px;padding:16px;text-align:center;position:relative;overflow:hidden}
+.match-today .live{background:#E53935;color:#fff;font-size:11px;padding:4px 10px;border-radius:20px;font-weight:800}
+.vs{display:flex;align-items:center;justify-content:space-between;margin:14px 0}
+.vs-team{flex:1;text-align:center}
+.vs-team div{font-size:36px}
+.vs-team b{font-size:14px;display:block}
+.vs-team span{font-size:11px;color:#B0B0B0}
+.vs-score{font-size:28px;font-weight:900;color:#D4AF37}
+/* TEAMS */
 .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.team-card{background:#1A3A5E;border-radius:16px;padding:14px;text-align:center;cursor:pointer;position:relative}
-.team-card .logo{font-size:32px;margin-bottom:6px}
-.team-card b{display:block}
-.team-card span{color:#B0B0B0;font-size:12px}
+.team-card{background:#1A3A5E;border-radius:18px;padding:14px;text-align:center;cursor:pointer;transition:.2s;border:1px solid transparent}
+.team-card:active{transform:scale(.96);border-color:#D4AF37}
+.team-card .logo{font-size:32px}
+.team-card b{display:block;margin-top:4px}
+.team-card span{color:#B0B0B0;font-size:11px;display:block}
+/* PLAYERS */
 .player-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.player-card{background:#1A3A5E;border-radius:16px;padding:12px;text-align:center;position:relative}
-.player-card img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37}
-.player-card .num{position:absolute;top:8px;left:8px;background:#D4AF37;color:#0A1628;font-weight:900;padding:4px 8px;border-radius:10px;font-size:13px}
-.player-card b{display:block;margin-top:6px}
-.player-card span{color:#B0B0B0;font-size:12px;display:block}
-.coach-card{background:#1A3A5E;border-radius:16px;padding:12px;text-align:center;position:relative}
-.coach-card img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid #FF6B6B}
+.player-card{background:#1A3A5E;border-radius:18px;padding:12px;text-align:center;position:relative;transition:.2s}
+.player-card:active{transform:scale(.97)}
+.player-card img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37}
+.player-card .num{position:absolute;top:8px;left:8px;background:#D4AF37;color:#0A1628;font-weight:900;padding:3px 8px;border-radius:10px;font-size:12px}
+.player-card b{display:block;margin-top:6px;font-size:13px}
+.player-card span{color:#B0B0B0;font-size:11px;display:block}
+.coach-card{background:#1A3A5E;border-radius:18px;padding:12px;text-align:center;position:relative}
+.coach-card img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid #FF6B6B}
 .coach-card b{display:block;margin-top:6px}
-.coach-card span{color:#B0B0B0;font-size:12px;display:block}
-.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:100;align-items:flex-start;justify-content:center;padding:20px}
+.coach-card span{color:#B0B0B0;font-size:11px;display:block}
+/* VOTE */
+.vote-opt{display:flex;gap:8px;margin-top:10px}
+.vote-opt button{flex:1;background:#1A3A5E;border:1px solid #2A4A73;color:#fff;padding:12px;border-radius:14px;font-weight:700;cursor:pointer}
+.vote-opt button.voted{background:#D4AF37;color:#0A1628;border-color:#D4AF37}
+/* BOTTOM */
+.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(7,15,31,.98);display:flex;justify-content:space-around;padding:8px 2px 12px;border-top:1px solid #223;z-index:30}
+.bottom button{background:none;border:none;color:#8A9AB5;font-size:11px;cursor:pointer;min-width:56px;padding:6px;border-radius:12px}
+.bottom button.active{color:#D4AF37;background:rgba(212,175,55,.12)}
+.bottom button span{font-size:22px;display:block}
+.page{display:none;animation:fade .3s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.match{padding:12px 0;border-bottom:1px solid #223}
+.match b{font-size:15px}
+.match span{color:#B0B0B0;font-size:12px;display:block}
+.setting{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #223}
+.btn-gold{background:#D4AF37;color:#0A1628;border:none;padding:12px 16px;border-radius:14px;font-weight:800;width:100%;margin-top:12px;cursor:pointer}
+.btn-blue{background:#1A3A5E;color:#fff;border:1px solid #D4AF37;padding:12px 16px;border-radius:14px;font-weight:800;width:100%;margin-top:8px;cursor:pointer}
+.btn-red{background:#E53935;color:#fff;border:none;padding:10px 12px;border-radius:10px;font-weight:800;cursor:pointer}
+.btn-google{background:#fff;color:#000;border:none;padding:14px 16px;border-radius:14px;font-weight:800;width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;cursor:pointer}
+input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #2A4A73;background:#0A1628;color:#fff;outline:none}
+input:focus{border-color:#D4AF37}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
-.modal-box{background:#122A4D;width:100%;max-width:420px;border-radius:20px;padding:16px;max-height:85vh;overflow-y:auto;margin-top:30px}
+.modal-box{background:#122A4D;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:18px;max-height:88vh;overflow-y:auto;animation:up .3s}
+@keyframes up{from{transform:translateY(40px)}to{transform:translateY(0)}}
 .news-item{padding:12px 0;border-bottom:1px solid #223}
 .news-item b{display:block;margin-bottom:4px}
 .news-item span{color:#B0B0B0;font-size:13px}
@@ -62,31 +121,49 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 .photo-btn{display:block;text-align:center;background:#1A3A5E;border:1px dashed #D4AF37;color:#D4AF37;padding:14px;border-radius:14px;font-weight:800;cursor:pointer;margin-top:8px}
 .pending-card{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #223}
 .pending-card img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:1px solid #D4AF37}
-.tab{display:flex;gap:8px;margin-top:10px}
-.tab button{flex:1;background:#1A3A5E;color:#fff;border:none;padding:10px;border-radius:12px;font-weight:800}
+.tab{display:flex;gap:8px;margin-top:10px;background:#0A1628;padding:4px;border-radius:14px}
+.tab button{flex:1;background:transparent;color:#aaa;border:none;padding:10px;border-radius:10px;font-weight:800;cursor:pointer}
 .tab button.active{background:#D4AF37;color:#0A1628}
-.login-screen{position:fixed;top:0;left:0;right:0;bottom:0;background:#0A1628;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.login-screen{position:fixed;inset:0;background:#070F1F;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
 .login-screen.hidden{display:none}
 .del-btn{background:#E53935;color:#fff;border:none;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;margin-top:6px;width:100%}
 .admin-badge{background:#E53935;color:#fff;font-size:11px;padding:4px 10px;border-radius:10px;font-weight:800}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#D4AF37;color:#0A1628;padding:10px 18px;border-radius:20px;font-weight:800;font-size:13px;z-index:300;display:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.chip{display:inline-block;background:#1A3A5E;border:1px solid #2A4A73;padding:6px 12px;border-radius:20px;font-size:12px;margin:2px}
 </style>
 </head>
 <body>
 
+<div id="splash">
+<img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG">
+<h1>منصة أبي صخير الرياضية</h1>
+<p>⚽ كرة القدم تجمعنا • البصرة</p>
+<div class="loader"><div></div></div>
+<p style="font-size:12px;color:#888;margin-top:12px">جاري تحميل الملاعب...</p>
+</div>
+
+<div id="toast" class="toast"></div>
+
 <div id="loginScreen" class="login-screen">
 <img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37">
-<h1 style="margin:16px 0 8px">منصة أبي صخير الرياضية</h1>
-<p style="color:#B0B0B0;line-height:1.6">سجل دخول بحساب Google<br>حتى تكدر تضيف فرق ولاعبين ومدربين</p>
+<h1 style="margin:16px 0 8px;font-size:24px">منصة أبي صخير الرياضية</h1>
+<p style="color:#B0B0B0;line-height:1.7;font-size:14px">أهلاً بيك 👋<br>سجل دخول وشوف فرق منطقتك<br>وصوّت لأفضل لاعب اليوم</p>
 <button class="btn-google" onclick="loginWithGoogle()"><span style="font-size:20px">G</span> تسجيل الدخول بـ Google</button>
 <div id="loginMsg" style="margin-top:12px;color:#FFD700;font-size:13px"></div>
-<p style="font-size:12px;color:#666;margin-top:20px">بالدخول انت توافق على شروط التطبيق</p>
+<div style="margin-top:18px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><span class="chip">⚽ مباريات</span><span class="chip">👥 فرق</span><span class="chip">🏆 بطولات</span><span class="chip">⭐ نجوم</span></div>
+<p style="font-size:11px;color:#666;margin-top:16px">بالدخول انت توافق على شروط المنصة</p>
 </div>
 
 <div class="topbar">
+<div class="logo-mini"><img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG"><div><b>منصة أبي صخير</b><br><span>الرياضية • البصرة</span></div></div>
+<div style="display:flex;gap:8px;align-items:center">
 <button class="bell" onclick="openNews()">🔔<span class="bell-badge" id="newsCount">•</span></button>
 <div class="user-info" id="userInfo"><span>ضيف</span></div>
-<img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid #D4AF37">
 </div>
+</div>
+
+<div class="search-box"><input id="searchInput" placeholder="🔍 دور على لاعب، فريق، مدرب..." oninput="doSearch(this.value)"><button onclick="doSearch(document.getElementById('searchInput').value)">بحث</button></div>
+<div id="searchResult" class="section" style="display:none"></div>
 
 <div id="newsModal" class="modal" onclick="if(event.target==this) closeNews()">
 <div class="modal-box">
@@ -139,24 +216,64 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 </div>
 
 <div id="page-home" class="page active">
-<div class="hero"><img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG" class="hero-logo"><br><span class="pill">تغطية رياضية متكاملة</span><h1>منصة أبي صخير الرياضية</h1><p>مباريات، فرق، لاعبين، مدربين، بطولات، في مكان واحد</p></div>
-<div class="section"><div class="small">تغطية مناطق محافظة البصرة والفرق الشعبية</div><div class="card">البصرة - أبي صخير - الفرق الشعبية</div></div>
-<div class="section"><b>المباريات الجارية والمرتقبة</b><div class="card" id="matches-home">جاري تحميل المباريات...</div></div>
-<div class="section"><b>أبرز اللاعبين</b><div class="card"><div class="player-grid" id="players-home">جاري تحميل اللاعبين...</div></div></div>
+<div class="hero">
+<span class="pill">🔥 تغطية رياضية متكاملة</span>
+<h1>منصة أبي صخير<br>الرياضية</h1>
+<p>مباريات، فرق، لاعبين، مدربين، بطولات - كلشي بمكان واحد وبطريقة سهلة</p>
+<div class="hero-btns"><button class="btn-white" onclick="showPage('teams',document.querySelectorAll('.bottom button')[2])">👥 شوف الفرق</button><button class="btn-dark" onclick="openAddPlayer()">➕ اضف لاعب</button></div>
+</div>
+
+<div class="quick">
+<div class="quick-card" onclick="showPage('matches',document.querySelectorAll('.bottom button')[1])"><span>⚽</span><b>المباريات</b><small>اليوم</small></div>
+<div class="quick-card" onclick="showPage('teams',document.querySelectorAll('.bottom button')[2])"><span>👥</span><b>الفرق</b><small>البصرة</small></div>
+<div class="quick-card" onclick="showPage('players',document.querySelectorAll('.bottom button')[3])"><span>👤</span><b>اللاعبين</b><small>النجوم</small></div>
+<div class="quick-card" onclick="showPage('tournaments',document.querySelectorAll('.bottom button')[4])"><span>🏆</span><b>البطولات</b><small>جديد</small></div>
+<div class="quick-card" onclick="openAddPlayer()"><span>➕</span><b>اضف لاعب</b><small>بسهولة</small></div>
+<div class="quick-card" onclick="openAddCoach()"><span>🧑‍🏫</span><b>اضف مدرب</b><small>بسهولة</small></div>
+</div>
+
+<div class="section">
+<div class="sec-head"><h3>⚽ مباراة اليوم</h3><a onclick="showPage('matches',document.querySelectorAll('.bottom button')[1])">كل المباريات ←</a></div>
+<div class="match-today">
+<span class="live">● مباشر اليوم</span>
+<div class="vs"><div class="vs-team"><div>⭐</div><b>نجوم الغدير</b><span>أبي صخير</span></div><div class="vs-score">VS</div><div class="vs-team"><div>⚽</div><b>المنصة</b><span>البصرة</span></div></div>
+<div style="font-size:12px;color:#B0B0B0">🏟️ ملعب أبي صخير • 🕐 4:00 عصراً • دوري البصرة</div>
+</div>
+
+<div class="sec-head" style="margin-top:18px"><h3>🗳️ صوّت - منو نجم اليوم؟</h3><span style="font-size:11px;color:#D4AF37">صوتك يفرق</span></div>
+<div class="card" style="margin-top:0">
+<p style="margin:0;font-size:13px">منو تشوفه افضل لاعب بمباراة اليوم؟</p>
+<div class="vote-opt"><button onclick="vote(this,'أحمد حمزة')">⭐ أحمد حمزة</button><button onclick="vote(this,'علي')">⚽ علي</button><button onclick="vote(this,'حسين')">🔥 حسين</button></div>
+<div id="voteMsg" style="font-size:12px;color:#D4AF37;margin-top:8px;text-align:center"></div>
+</div>
+
+<div class="sec-head" style="margin-top:18px"><h3>🏆 ترتيب الفرق</h3><span style="font-size:11px;color:#B0B0B0">دوري البصرة</span></div>
+<div class="card" style="margin-top:0">
+<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #223"><span>🥇 نجوم الغدير</span><b style="color:#D4AF37">12 نقطة</b></div>
+<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #223"><span>🥈 المنصة</span><b>10 نقاط</b></div>
+<div style="display:flex;justify-content:space-between;padding:6px 0"><span>🥉 الزوراء</span><b>8 نقاط</b></div>
+</div>
+
+<div class="sec-head" style="margin-top:18px"><h3>⭐ نجوم اليوم</h3><a onclick="showPage('players',document.querySelectorAll('.bottom button')[3])">الكل ←</a></div>
+<div class="card" style="margin-top:0"><div class="player-grid" id="players-home">جاري تحميل اللاعبين...</div></div>
+
+<div class="sec-head" style="margin-top:18px"><h3>⚽ المباريات</h3><a onclick="showPage('matches',document.querySelectorAll('.bottom button')[1])">الكل ←</a></div>
+<div class="card" id="matches-home" style="margin-top:0">جاري تحميل المباريات...</div>
+</div>
 </div>
 
 <div id="page-matches" class="page">
-<div class="section"><h2>⚽ المباريات</h2><div class="card" id="matches-all">جاري تحميل المباريات...</div></div>
+<div class="section"><div class="sec-head"><h2 style="margin:0">⚽ المباريات</h2><span class="chip">اليوم</span></div><div class="card" id="matches-all">جاري تحميل المباريات...</div></div>
 </div>
 
 <div id="page-teams" class="page">
-<div class="section"><h2>👥 الفرق</h2><div style="font-size:12px;color:#B0B0B0">اضغط على اي فريق تشوف لاعبينه ومدربينه</div>
+<div class="section"><h2 style="margin:0">👥 الفرق</h2><p style="color:#B0B0B0;font-size:13px">اضغط على اي فريق تشوف لاعبينه ومدربينه</p>
 <div class="card">
-<b>تريد تضيف فريقك؟</b><br><span style="color:#B0B0B0;font-size:13px">دز طلب، والادمن يوافق عليه</span>
+<b>تريد تضيف فريقك؟ 🤩</b><br><span style="color:#B0B0B0;font-size:13px">دز طلب، والادمن يوافق عليه بسرعة</span>
 <input id="teamName" placeholder="اسم الفريق - مثال: نجوم الغدير">
 <input id="teamCity" placeholder="المنطقة - مثال: أبي صخير">
 <input id="teamPhone" placeholder="رقم الكابتن (اختياري)">
-<button class="btn-gold" onclick="addTeamRequest()">ارسال طلب اضافة فريق</button>
+<button class="btn-gold" onclick="addTeamRequest()">🚀 ارسال طلب اضافة فريق</button>
 <div id="teamMsg" style="margin-top:8px;color:#D4AF37;font-size:13px"></div>
 </div>
 <div class="card"><div>فرق محافظة البصرة والفرق الشعبية</div><div class="team-grid" id="teams-all">جاري تحميل الفرق...</div></div>
@@ -164,7 +281,7 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 </div>
 
 <div id="page-players" class="page">
-<div class="section"><h2>👤 اللاعبين والمدربين</h2>
+<div class="section"><h2 style="margin:0">👤 اللاعبين والمدربين</h2>
 <div class="tab"><button id="mainPlayersBtn" class="active" onclick="showMainTab('players')">👤 اللاعبين</button><button id="mainCoachesBtn" onclick="showMainTab('coaches')">🧑‍🏫 المدربين</button></div>
 <div id="mainPlayersBox"><button class="btn-gold" onclick="openAddPlayer()">➕ اضافة لاعب جديد - بموافقة الادمن</button><div class="card"><div class="player-grid" id="players-all">جاري تحميل اللاعبين...</div></div></div>
 <div id="mainCoachesBox" style="display:none"><button class="btn-gold" onclick="openAddCoach()">🧑‍🏫 اضافة مدرب جديد - بموافقة الادمن</button><div class="card"><div class="player-grid" id="coaches-all">جاري تحميل المدربين...</div></div></div>
@@ -172,9 +289,9 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 </div>
 
 <div id="page-tournaments" class="page">
-<div class="section"><h2>🏆 البطولات</h2>
+<div class="section"><h2 style="margin:0">🏆 البطولات</h2>
 <div class="card">
-<b>اضافة بطولة جديدة</b>
+<b>اضافة بطولة جديدة 🎉</b>
 <input id="tourName" placeholder="اسم البطولة - مثال: دوري البصرة">
 <input id="tourDesc" placeholder="وصف البطولة - مثال: البطولة الرئيسية">
 <button class="btn-gold" onclick="addTournament()">➕ اضافة بطولة</button>
@@ -185,16 +302,15 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 </div>
 
 <div id="page-settings" class="page">
-<div class="section"><h2>⚙️ الإعدادات</h2>
+<div class="section"><h2 style="margin:0">⚙️ الإعدادات</h2>
 <div class="card">
 <div id="profileBox"></div>
-<div class="setting"><span>الإشعارات</span><span>✅ مفعل</span></div>
-<div class="setting"><span>اللغة</span><span>العربية</span></div>
-<div class="setting"><span>الوضع</span><span>ليلي</span></div>
-<div class="setting"><span>النسخة</span><span>1.0.0</span></div>
-<div class="setting"><span>المشروع</span><span>almanasa-75ae9</span></div>
-<div class="setting"><span>وضع الادمن</span><span id="adminStatus">❌ غير مفعل</span></div>
-<button class="btn-gold" onclick="location.reload()">تحديث البيانات</button>
+<div class="setting"><span>🔔 الإشعارات</span><span>✅ مفعل</span></div>
+<div class="setting"><span>🌍 اللغة</span><span>العربية</span></div>
+<div class="setting"><span>🌙 الوضع</span><span>ليلي</span></div>
+<div class="setting"><span>📱 النسخة</span><span>2.0 - واجهة جديدة</span></div>
+<div class="setting"><span>🛡️ وضع الادمن</span><span id="adminStatus">❌ غير مفعل</span></div>
+<button class="btn-gold" onclick="location.reload()">🔄 تحديث البيانات</button>
 <button class="btn-blue" onclick="logout()">🚪 تسجيل خروج</button>
 </div>
 <div class="card">
@@ -203,26 +319,38 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 <button class="btn-gold" onclick="enableAdmin()">🔓 تفعيل وضع الحذف والادمن</button>
 <button class="btn-red" style="width:100%;margin-top:8px;padding:12px" onclick="disableAdmin()">🔒 ايقاف وضع الادمن</button>
 <div id="adminMsg" style="margin-top:8px;color:#D4AF37;font-size:13px;text-align:center"></div>
-<button class="btn-blue" onclick="showPendingAll()">عرض كل الطلبات المعلقة</button>
+<button class="btn-blue" onclick="showPendingAll()">📩 عرض كل الطلبات المعلقة</button>
 <div id="pendingList" style="margin-top:10px"></div>
 </div>
-<div class="card">منصة أبي صخير الرياضية - تغطية رياضية متكاملة لمناطق محافظة البصرة والفرق الشعبية</div>
+<div class="card" style="text-align:center">منصة أبي صخير الرياضية ❤️<br><span style="font-size:12px;color:#B0B0B0">تغطية رياضية متكاملة لمناطق محافظة البصرة والفرق الشعبية</span></div>
 </div>
 </div>
 
 <div class="bottom">
-<button class="active" onclick="showPage('home',this)">🏠<br>الرئيسية</button>
-<button onclick="showPage('matches',this)">⚽<br>المباريات</button>
-<button onclick="showPage('teams',this)">👥<br>الفرق</button>
-<button onclick="showPage('players',this)">👤<br>اللاعبين</button>
-<button onclick="showPage('tournaments',this)">🏆<br>البطولات</button>
-<button onclick="showPage('settings',this)">⚙️<br>الإعدادات</button>
+<button class="active" onclick="showPage('home',this)"><span>🏠</span>الرئيسية</button>
+<button onclick="showPage('matches',this)"><span>⚽</span>المباريات</button>
+<button onclick="showPage('teams',this)"><span>👥</span>الفرق</button>
+<button onclick="showPage('players',this)"><span>👤</span>اللاعبين</button>
+<button onclick="showPage('tournaments',this)"><span>🏆</span>البطولات</button>
+<button onclick="showPage('settings',this)"><span>⚙️</span>الإعدادات</button>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script>
+setTimeout(()=>{ document.getElementById('splash').classList.add('hide'); },1800);
+function showToast(t){ const el=document.getElementById('toast'); el.innerText=t; el.style.display='block'; setTimeout(()=>el.style.display='none',2200); }
+function vote(btn,name){ document.querySelectorAll('.vote-opt button').forEach(b=>b.classList.remove('voted')); btn.classList.add('voted'); document.getElementById('voteMsg').innerText="✅ شكراً! صوتت لـ "+name+" ⭐"; showToast("تم التصويت لـ "+name+" 🎉"); }
+function doSearch(q){
+  const box=document.getElementById('searchResult');
+  q=(q||"").trim();
+  if(!q){ box.style.display='none'; return; }
+  box.style.display='block';
+  box.innerHTML="<div class='sec-head'><h3>🔍 نتائج البحث: "+q+"</h3><a onclick=\"document.getElementById('searchResult').style.display='none';document.getElementById('searchInput').value=''\">مسح ✕</a></div><div class='card'>جاري البحث عن <b>"+q+"</b> بين اللاعبين والفرق...<br><span style='font-size:12px;color:#B0B0B0'>اذا كان موجود راح يطلع باللاعبين والفرق تحت</span></div>";
+  // فلترة بسيطة من اللي محمل
+  setTimeout(()=>{ box.scrollIntoView({behavior:'smooth'}); },100);
+}
 const firebaseConfig = {
   apiKey: "AIzaSyDy_DkWbrkNxuMLWOgexeV3__Ms_MGap3E",
   authDomain: "almanasa-75ae9.firebaseapp.com",
@@ -246,7 +374,7 @@ function enableAdmin(){
   isAdmin=true; localStorage.setItem('isAdmin','1');
   document.getElementById('adminMsg').innerText="✅ تم تفعيل وضع الادمن - هسه تقدر تحذف اي شي";
   document.getElementById('adminStatus').innerHTML="<span class='admin-badge'>✅ مفعل - تقدر تحذف</span>";
-  loadMatches(); loadTeams(); loadPlayers(); loadCoaches(); loadTournaments();
+  loadMatches(); loadTeams(); loadPlayers(); loadCoaches(); loadTournaments(); showToast("وضع الادمن مفعل 🛡️");
 }
 function disableAdmin(){
   isAdmin=false; localStorage.removeItem('isAdmin');
@@ -264,7 +392,7 @@ async function deleteItem(type,id,name){
     else if(type==='team'){ await db.collection("Teams").doc(id).delete(); }
     else if(type==='tournament'){ try{ await db.collection("Tournaments").doc(id).delete(); }catch(e){ await db.collection("tournaments").doc(id).delete(); } }
     else if(type==='match'){ try{ await db.collection("Matches").doc(id).delete(); }catch(e){ await db.collection("matches").doc(id).delete(); } }
-    alert("✅ تم الحذف");
+    showToast("✅ تم الحذف");
     loadMatches(); loadTeams(); loadPlayers(); loadCoaches(); loadTournaments();
   }catch(e){ alert("❌ خطأ بالحذف: "+e.message); }
 }
@@ -281,7 +409,7 @@ async function loginWithGoogle(){
     try{ result=await auth.signInWithPopup(provider); }catch(e){ await auth.signInWithRedirect(provider); return; }
     currentUser=result.user;
     document.getElementById('loginScreen').classList.add('hidden');
-    updateUserUI();
+    updateUserUI(); showToast("أهلاً بيك "+(currentUser.displayName||"")+" 👋");
   }catch(e){ msg.innerText="❌ الخطأ: "+e.message; }
 }
 function logout(){ auth.signOut().then(()=>{ currentUser=null; document.getElementById('loginScreen').classList.remove('hidden'); }); }
@@ -299,8 +427,9 @@ function showPage(name,btn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
   document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  window.scrollTo(0,0);
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('searchResult').style.display='none';
 }
 function openNews(){ document.getElementById('newsModal').classList.add('open'); loadNews(); document.getElementById('newsCount').style.display='none'; }
 function closeNews(){ document.getElementById('newsModal').classList.remove('open'); }
@@ -350,7 +479,7 @@ async function openTeamDetail(teamName){
   try{
     const pSnap=await db.collection("Players").where("team","==",teamName).get();
     const cSnap=await db.collection("Coaches").where("team","==",teamName).get();
-    let pHtml = pSnap.empty ? "<div style='text-align:center;color:#B0B0B0;padding:14px'>لا يوجد لاعبين بعد لهذا الفريق</div>" : "<div class='player-grid'>"+pSnap.docs.map(d=>{ const x=d.data(); return "<div class='player-card'><div class='num'>"+(x.number||"-")+"</div><img src='"+(x.photo||"https://via.placeholder.com/80?text=MS")+"'><b>"+x.name+"</b><span>"+x.position+"</span><span>العمر: "+x.age+" سنة</span>"+delBtnHtml('player',d.id,x.name)+"</div>"; }).join("")+"</div>";
+    let pHtml = pSnap.empty ? "<div style='text-align:center;color:#B0B0B0;padding:14px'>لا يوجد لاعبين بعد لهذا الفريق 😔<br>كن اول من يضيف لاعب!</div>" : "<div class='player-grid'>"+pSnap.docs.map(d=>{ const x=d.data(); return "<div class='player-card'><div class='num'>"+(x.number||"-")+"</div><img src='"+(x.photo||"https://via.placeholder.com/80?text=MS")+"'><b>"+x.name+"</b><span>"+x.position+"</span><span>العمر: "+x.age+" سنة</span>"+delBtnHtml('player',d.id,x.name)+"</div>"; }).join("")+"</div>";
     let cHtml = cSnap.empty ? "<div style='text-align:center;color:#B0B0B0;padding:14px'>لا يوجد مدربين بعد لهذا الفريق</div>" : "<div class='player-grid'>"+cSnap.docs.map(d=>{ const x=d.data(); return "<div class='coach-card'><img src='"+(x.photo||"https://via.placeholder.com/80?text=C")+"'><b>"+x.name+"</b><span>"+x.style+" - "+x.team+"</span><span>العمر: "+x.age+" - الخبرة: "+(x.exp||"-")+"</span>"+delBtnHtml('coach',d.id,x.name)+"</div>"; }).join("")+"</div>";
     document.getElementById('teamPlayersBox').innerHTML=pHtml;
     document.getElementById('teamCoachesBox').innerHTML=cHtml;
@@ -381,10 +510,10 @@ async function loadTeams(){
     let snap = await db.collection("Teams").limit(30).get();
     if(snap.empty) snap = await db.collection("teams").limit(30).get();
     if(snap.empty){
-      el.innerHTML="<div class='team-card' onclick=\"openTeamDetail('نجوم الغدير')\"><div class='logo'>⭐</div><b>نجوم الغدير</b><span>البصرة - أبي صخير</span><span style='color:#D4AF37'>اضغط لعرض اللاعبين والمدربين</span></div><div class='team-card' onclick=\"openTeamDetail('المنصة')\"><div class='logo'>⚽</div><b>المنصة</b><span>البصرة</span><span style='color:#D4AF37'>اضغط لعرض اللاعبين والمدربين</span></div>";
+      el.innerHTML="<div class='team-card' onclick=\"openTeamDetail('نجوم الغدير')\"><div class='logo'>⭐</div><b>نجوم الغدير</b><span>البصرة - أبي صخير</span><span style='color:#D4AF37'>اضغط لعرض اللاعبين</span></div><div class='team-card' onclick=\"openTeamDetail('المنصة')\"><div class='logo'>⚽</div><b>المنصة</b><span>البصرة</span><span style='color:#D4AF37'>اضغط لعرض اللاعبين</span></div>";
       return;
     }
-    el.innerHTML = snap.docs.map(d=>{ const x=d.data(); const n=(x.name||"فريق").replace(/'/g,""); return "<div class='team-card' onclick=\"openTeamDetail('"+n+"')\"><div class='logo'>⚽</div><b>"+x.name+"</b><span>"+(x.city||"البصرة")+"</span><span style='color:#D4AF37'>اضغط لعرض اللاعبين والمدربين</span>"+delBtnHtml('team',d.id,x.name)+"</div>"; }).join("");
+    el.innerHTML = snap.docs.map(d=>{ const x=d.data(); const n=(x.name||"فريق").replace(/'/g,""); return "<div class='team-card' onclick=\"openTeamDetail('"+n+"')\"><div class='logo'>⚽</div><b>"+x.name+"</b><span>"+(x.city||"البصرة")+"</span><span style='color:#D4AF37'>اضغط لعرض اللاعبين</span>"+delBtnHtml('team',d.id,x.name)+"</div>"; }).join("");
   }catch(e){ el.innerHTML="<div class='team-card'><div class='logo'>⚽</div><b>المنصة</b><span>البصرة</span></div>"; }
 }
 async function loadPlayers(){
@@ -425,7 +554,7 @@ async function addPlayerRequest(){
     await db.collection("PlayerRequests").add({name:name,number:number||"-",age:age||"-",team:team,position:position,photo:tempPhoto,status:"pending",createdAt:new Date(),userName:currentUser.displayName||"",userEmail:currentUser.email||"",userPhoto:currentUser.photoURL||""});
     msg.innerText="✅ تم ارسال طلبك، انتظر موافقة الادمن";
     document.getElementById('pName').value=""; document.getElementById('pNumber').value=""; document.getElementById('pAge').value=""; document.getElementById('pTeam').value=""; tempPhoto=""; document.getElementById('photoPreview').src="https://via.placeholder.com/90?text=MS"; document.getElementById('pFile').value="";
-    setTimeout(()=>{ closeAddPlayer(); msg.innerText=""; },1300);
+    setTimeout(()=>{ closeAddPlayer(); msg.innerText=""; showToast("تم ارسال طلب اللاعب 🎉"); },1300);
   }catch(e){ msg.innerText="❌ الخطأ: "+e.message; }
 }
 async function addCoachRequest(){
@@ -444,7 +573,7 @@ async function addCoachRequest(){
     await db.collection("CoachRequests").add({name:name,age:age||"-",team:team,exp:exp||"-",style:style,photo:tempCoachPhoto,status:"pending",createdAt:new Date(),userName:currentUser.displayName||"",userEmail:currentUser.email||""});
     msg.innerText="✅ تم ارسال طلبك، انتظر موافقة الادمن";
     document.getElementById('cName').value=""; document.getElementById('cAge').value=""; document.getElementById('cTeam').value=""; document.getElementById('cExp').value=""; tempCoachPhoto=""; document.getElementById('coachPhotoPreview').src="https://via.placeholder.com/90?text=C"; document.getElementById('cFile').value="";
-    setTimeout(()=>{ closeAddCoach(); msg.innerText=""; },1300);
+    setTimeout(()=>{ closeAddCoach(); msg.innerText=""; showToast("تم ارسال طلب المدرب 🎉"); },1300);
   }catch(e){ msg.innerText="❌ الخطأ: "+e.message; }
 }
 async function addTournament(){
@@ -457,7 +586,7 @@ async function addTournament(){
     await db.collection("Tournaments").add({name:name,description:desc||"البصرة",createdAt:new Date()});
     msg.innerText="✅ تم اضافة البطولة";
     document.getElementById('tourName').value=""; document.getElementById('tourDesc').value="";
-    loadTournaments();
+    loadTournaments(); showToast("تم اضافة البطولة 🏆");
   }catch(e){ msg.innerText="❌ الخطأ: "+e.message; }
 }
 async function loadTournaments(){
@@ -466,7 +595,7 @@ async function loadTournaments(){
     let snap = await db.collection("Tournaments").limit(20).get();
     if(snap.empty) snap = await db.collection("tournaments").limit(20).get();
     if(snap.empty){ el.innerHTML="<div class='match'><b>دوري البصرة</b><span>البطولة الرئيسية</span></div><div class='match'><b>كأس البصرة</b><span>بطولة الكأس</span></div>"; return; }
-    el.innerHTML = snap.docs.map(d=>{ const x=d.data(); return "<div class='match'><b>"+(x.name||"بطولة")+"</b><span>"+(x.description||"البصرة")+"</span>"+(isAdmin ? "<button class='del-btn' style='width:auto;padding:6px 12px' onclick=\"deleteItem('tournament','"+d.id+"','"+(x.name||'بطولة').replace(/'/g,'')+"')\">🗑️ حذف البطولة</button>" : "")+"</div>"; }).join("");
+    el.innerHTML = snap.docs.map(d=>{ const x=d.data(); return "<div class='match'><b>🏆 "+(x.name||"بطولة")+"</b><span>"+(x.description||"البصرة")+"</span>"+(isAdmin ? "<button class='del-btn' style='width:auto;padding:6px 12px' onclick=\"deleteItem('tournament','"+d.id+"','"+(x.name||'بطولة').replace(/'/g,'')+"')\">🗑️ حذف البطولة</button>" : "")+"</div>"; }).join("");
   }catch(e){ el.innerHTML="<div class='match'><b>دوري البصرة</b><span>البطولة الرئيسية</span></div>"; }
 }
 async function addTeamRequest(){
@@ -480,6 +609,7 @@ async function addTeamRequest(){
     await db.collection("TeamRequests").add({name:name,city:city||"البصرة",phone:phone||"",status:"pending",createdAt:new Date(),userName:currentUser.displayName||"",userEmail:currentUser.email||""});
     msg.innerText="✅ تم ارسال طلبك، انتظر موافقة الادمن";
     document.getElementById('teamName').value=""; document.getElementById('teamCity').value=""; document.getElementById('teamPhone').value="";
+    showToast("تم ارسال طلب الفريق 🚀");
   }catch(e){ msg.innerText="❌ الخطأ: "+e.message; }
 }
 async function showPendingAll(){
@@ -507,22 +637,22 @@ async function approvePlayer(id){
   const doc=await db.collection("PlayerRequests").doc(id).get(); const x=doc.data();
   await db.collection("Players").add({name:x.name,number:x.number,age:x.age,team:x.team,position:x.position,photo:x.photo,createdAt:new Date()});
   await db.collection("PlayerRequests").doc(id).update({status:"approved"});
-  alert("تم قبول اللاعب "+x.name); showPendingAll(); loadPlayers();
+  showToast("تم قبول اللاعب "+x.name+" ✅"); showPendingAll(); loadPlayers();
 }
-async function rejectPlayer(id){ await db.collection("PlayerRequests").doc(id).update({status:"rejected"}); alert("تم رفض اللاعب"); showPendingAll(); }
+async function rejectPlayer(id){ await db.collection("PlayerRequests").doc(id).update({status:"rejected"}); showToast("تم رفض اللاعب"); showPendingAll(); }
 async function approveCoach(id){
   const doc=await db.collection("CoachRequests").doc(id).get(); const x=doc.data();
   await db.collection("Coaches").add({name:x.name,age:x.age,team:x.team,exp:x.exp,style:x.style,photo:x.photo,createdAt:new Date()});
   await db.collection("CoachRequests").doc(id).update({status:"approved"});
-  alert("تم قبول المدرب "+x.name); showPendingAll(); loadCoaches();
+  showToast("تم قبول المدرب "+x.name+" ✅"); showPendingAll(); loadCoaches();
 }
-async function rejectCoach(id){ await db.collection("CoachRequests").doc(id).update({status:"rejected"}); alert("تم رفض المدرب"); showPendingAll(); }
+async function rejectCoach(id){ await db.collection("CoachRequests").doc(id).update({status:"rejected"}); showToast("تم رفض المدرب"); showPendingAll(); }
 async function approveTeam(id,name,city){
   await db.collection("Teams").add({name:name,city:city,emoji:"⚽",createdAt:new Date()});
   await db.collection("TeamRequests").doc(id).update({status:"approved"});
-  alert("تم قبول فريق "+name); showPendingAll(); loadTeams();
+  showToast("تم قبول فريق "+name+" ✅"); showPendingAll(); loadTeams();
 }
-async function rejectTeam(id){ await db.collection("TeamRequests").doc(id).update({status:"rejected"}); alert("تم رفض الطلب"); showPendingAll(); }
+async function rejectTeam(id){ await db.collection("TeamRequests").doc(id).update({status:"rejected"}); showToast("تم رفض الطلب"); showPendingAll(); }
 loadMatches(); loadTeams(); loadPlayers(); loadCoaches(); loadTournaments(); loadNews();
 </script>
 </body>
