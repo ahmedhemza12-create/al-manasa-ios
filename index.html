@@ -24,7 +24,6 @@ body{margin:0;background:#0A1628;color:#fff;padding-bottom:85px}
 .page{display:none}
 .page.active{display:block}
 .match{padding:12px 0;border-bottom:1px solid #223}
-.match:last-child{border-bottom:none}
 .match b{font-size:16px}
 .match span{color:#B0B0B0;font-size:13px;display:block}
 .news-item{padding:12px 0;border-bottom:1px solid #223}
@@ -37,18 +36,14 @@ body{margin:0;background:#0A1628;color:#fff;padding-bottom:85px}
 .team-card .logo{font-size:32px;margin-bottom:6px}
 .team-card b{display:block}
 .team-card span{color:#B0B0B0;font-size:12px}
+input{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #2A4A73;background:#0A1628;color:#fff}
 </style>
 </head>
 <body>
 <div class="topbar"><b>أبي صخير الرياضية</b><span>🏆</span></div>
 
-<!-- الرئيسية -->
 <div id="page-home" class="page active">
-<div class="hero">
-<span class="pill">تغطية رياضية متكاملة</span>
-<h1>أبي صخير الرياضية</h1>
-<p>أخبار حصرية، مباريات مباشرة، جداول الترتيب وقائمة الهدافين في مكان واحد</p>
-</div>
+<div class="hero"><span class="pill">تغطية رياضية متكاملة</span><h1>أبي صخير الرياضية</h1><p>أخبار حصرية، مباريات مباشرة، جداول الترتيب وقائمة الهدافين في مكان واحد</p></div>
 <div class="chips">
 <button class="chip active" onclick="filterCat('الكل',this)">الكل</button>
 <button class="chip" onclick="filterCat('أخبار محلية',this)">أخبار محلية</button>
@@ -56,32 +51,37 @@ body{margin:0;background:#0A1628;color:#fff;padding-bottom:85px}
 <button class="chip" onclick="filterCat('تحليلات',this)">تحليلات</button>
 <button class="chip" onclick="filterCat('انتقالات',this)">انتقالات</button>
 </div>
-<div class="section"><div class="small">تغطية مناطق محافظة البصرة والفرق الشعبية</div><div class="card" id="districts">البصرة - أبي صخير - الفرق الشعبية</div></div>
+<div class="section"><div class="small">تغطية مناطق محافظة البصرة والفرق الشعبية</div><div class="card">البصرة - أبي صخير - الفرق الشعبية</div></div>
 <div class="section"><b>المباريات الجارية والمرتقبة</b><div class="card" id="matches-home">جاري تحميل المباريات...</div></div>
 <div class="section"><b>أحدث الأخبار</b><div class="card" id="news-home">جاري تحميل الأخبار...</div></div>
 </div>
 
-<!-- المباريات -->
 <div id="page-matches" class="page">
 <div class="section"><h2>⚽ المباريات</h2><div class="card" id="matches-all">جاري تحميل المباريات...</div></div>
 </div>
 
-<!-- الفرق -->
 <div id="page-teams" class="page">
-<div class="section"><h2>👥 الفرق</h2><div class="card"><div>فرق محافظة البصرة والفرق الشعبية</div><div class="team-grid" id="teams-all">جاري تحميل الفرق...</div></div></div>
+<div class="section"><h2>👥 الفرق</h2>
+<div class="card">
+<b>تريد تضيف فريقك؟</b><br><span style="color:#B0B0B0;font-size:13px">دز طلب، والادمن يوافق عليه ويظهر هنا</span>
+<input id="teamName" placeholder="اسم الفريق - مثال: المنصة">
+<input id="teamCity" placeholder="المنطقة - مثال: أبي صخير">
+<input id="teamPhone" placeholder="رقم الكابتن (اختياري)">
+<button class="btn-gold" onclick="addTeamRequest()">ارسال طلب اضافة فريق</button>
+<div id="teamMsg" style="margin-top:8px;color:#D4AF37;font-size:13px"></div>
+</div>
+<div class="card"><div>فرق محافظة البصرة والفرق الشعبية</div><div class="team-grid" id="teams-all">جاري تحميل الفرق...</div></div>
+</div>
 </div>
 
-<!-- الأخبار -->
 <div id="page-news" class="page">
 <div class="section"><h2>📰 الأخبار</h2><div class="card" id="news-all">جاري تحميل الأخبار...</div></div>
 </div>
 
-<!-- البطولات -->
 <div id="page-tournaments" class="page">
 <div class="section"><h2>🏆 البطولات</h2><div class="card" id="tournaments">جاري تحميل البطولات...</div></div>
 </div>
 
-<!-- الإعدادات -->
 <div id="page-settings" class="page">
 <div class="section"><h2>⚙️ الإعدادات</h2>
 <div class="card">
@@ -91,6 +91,12 @@ body{margin:0;background:#0A1628;color:#fff;padding-bottom:85px}
 <div class="setting"><span>النسخة</span><span>1.0.0</span></div>
 <div class="setting"><span>المشروع</span><span>almanasa-75ae9</span></div>
 <button class="btn-gold" onclick="location.reload()">تحديث البيانات</button>
+</div>
+<div class="card">
+<b>🛡️ موافقات الفرق</b><br><span style="color:#B0B0B0;font-size:13px">هاي بس الك تظهر، المستخدم ما يشوفها</span>
+<input id="adminCode" type="password" placeholder="كود الادمن - 1234">
+<button class="btn-gold" onclick="showPending()">عرض طلبات الفرق</button>
+<div id="pendingList" style="margin-top:10px"></div>
 </div>
 <div class="card">تطبيق أبي صخير الرياضية - تغطية رياضية متكاملة لمناطق محافظة البصرة والفرق الشعبية</div>
 </div>
@@ -119,7 +125,6 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 let currentCat = "الكل";
-
 function showPage(name,btn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
@@ -127,46 +132,25 @@ function showPage(name,btn){
   btn.classList.add('active');
   window.scrollTo(0,0);
 }
-
 async function loadMatches(){
   const els=[document.getElementById('matches-home'),document.getElementById('matches-all')];
   try{
     let snap = await db.collection("Matches").limit(20).get();
     if(snap.empty) snap = await db.collection("matches").limit(20).get();
-    if(snap.empty){ els.forEach(e=>e.innerText="لا توجد مباريات حالياً - مثال: المنصة ضد الزوراء - دوري البصرة"); return; }
-    let html = snap.docs.map(d=>{
-      const x=d.data();
-      const h=x.homeTeam||x.team1||x.home||"فريق";
-      const a=x.awayTeam||x.team2||x.away||"فريق";
-      const s=x.score||x.result||"";
-      const t=x.tournament||x.league||"دوري البصرة";
-      return "<div class='match'><b>"+h+" ضد "+a+"</b><span>"+t+" "+s+"</span></div>";
-    }).join("");
+    if(snap.empty){ els.forEach(e=>e.innerText="المنصة ضد الزوراء - دوري البصرة"); return; }
+    let html = snap.docs.map(d=>{ const x=d.data(); return "<div class='match'><b>"+(x.homeTeam||x.team1||"فريق")+" ضد "+(x.awayTeam||x.team2||"فريق")+"</b><span>"+(x.tournament||"دوري البصرة")+"</span></div>"; }).join("");
     els.forEach(e=>e.innerHTML=html);
   }catch(e){ els.forEach(el=>el.innerText="المنصة ضد الزوراء - دوري البصرة"); }
 }
-
 async function loadTeams(){
   const el=document.getElementById('teams-all');
   try{
     let snap = await db.collection("Teams").limit(30).get();
     if(snap.empty) snap = await db.collection("teams").limit(30).get();
-    if(snap.empty){
-      el.innerHTML = "<div class='team-card'><div class='logo'>⚽</div><b>المنصة</b><span>البصرة - أبي صخير</span></div><div class='team-card'><div class='logo'>🦁</div><b>الزوراء</b><span>البصرة</span></div><div class='team-card'><div class='logo'>⭐</div><b>أبي صخير</b><span>البصرة</span></div><div class='team-card'><div class='logo'>🔥</div><b>الشباب</b><span>البصرة</span></div>";
-      return;
-    }
-    el.innerHTML = snap.docs.map(d=>{
-      const x=d.data();
-      const name=x.name||x.teamName||"فريق";
-      const city=x.city||x.district||x.location||"البصرة";
-      const emoji=x.emoji||"⚽";
-      return "<div class='team-card'><div class='logo'>"+emoji+"</div><b>"+name+"</b><span>"+city+"</span></div>";
-    }).join("");
-  }catch(e){
-    el.innerHTML = "<div class='team-card'><div class='logo'>⚽</div><b>المنصة</b><span>البصرة</span></div><div class='team-card'><div class='logo'>🦁</div><b>الزوراء</b><span>البصرة</span></div>";
-  }
+    if(snap.empty){ el.innerHTML="<div class='team-card'><div class='logo'>⚽</div><b>المنصة</b><span>البصرة - أبي صخير</span></div><div class='team-card'><div class='logo'>🦁</div><b>الزوراء</b><span>البصرة</span></div>"; return; }
+    el.innerHTML = snap.docs.map(d=>{ const x=d.data(); return "<div class='team-card'><div class='logo'>⚽</div><b>"+(x.name||"فريق")+"</b><span>"+(x.city||"البصرة")+"</span></div>"; }).join("");
+  }catch(e){ el.innerHTML="<div class='team-card'><div class='logo'>⚽</div><b>المنصة</b><span>البصرة</span></div>"; }
 }
-
 async function loadNews(){
   const els=[document.getElementById('news-home'),document.getElementById('news-all')];
   try{
@@ -175,36 +159,54 @@ async function loadNews(){
     let snap = await q.limit(20).get();
     if(snap.empty) snap = await db.collection("news").limit(20).get();
     if(snap.empty){ els.forEach(e=>e.innerText="لا توجد أخبار حالياً"); return; }
-    let html = snap.docs.map(d=>{
-      const x=d.data();
-      const title=x.title||x.headline||"خبر";
-      const desc=x.description||x.content||x.summary||"";
-      return "<div class='news-item'><b>"+title+"</b><span>"+desc.slice(0,120)+"</span></div>";
-    }).join("");
+    let html = snap.docs.map(d=>{ const x=d.data(); return "<div class='news-item'><b>"+(x.title||"خبر")+"</b><span>"+(x.description||x.content||"").slice(0,120)+"</span></div>"; }).join("");
     els.forEach(e=>e.innerHTML=html);
-  }catch(e){ els.forEach(el=>el.innerText="تعذر تحميل الأخبار - تأكد من API_KEY"); }
+  }catch(e){ els.forEach(el=>el.innerText="تعذر تحميل الأخبار"); }
 }
-
 async function loadTournaments(){
   const el=document.getElementById('tournaments');
   try{
     let snap = await db.collection("Tournaments").limit(20).get();
     if(snap.empty) snap = await db.collection("tournaments").limit(20).get();
-    if(snap.empty){ el.innerHTML="<div class='match'><b>دوري البصرة</b><span>البطولة الرئيسية - الفرق الشعبية</span></div><div class='match'><b>كأس البصرة</b><span>بطولة الكأس</span></div>"; return; }
-    el.innerHTML = snap.docs.map(d=>{
-      const x=d.data();
-      return "<div class='match'><b>"+(x.name||x.title||"بطولة")+"</b><span>"+(x.description||x.location||"البصرة")+"</span></div>";
-    }).join("");
+    if(snap.empty){ el.innerHTML="<div class='match'><b>دوري البصرة</b><span>البطولة الرئيسية</span></div><div class='match'><b>كأس البصرة</b><span>بطولة الكأس</span></div>"; return; }
+    el.innerHTML = snap.docs.map(d=>{ const x=d.data(); return "<div class='match'><b>"+(x.name||"بطولة")+"</b><span>"+(x.description||"البصرة")+"</span></div>"; }).join("");
   }catch(e){ el.innerHTML="<div class='match'><b>دوري البصرة</b><span>البطولة الرئيسية</span></div>"; }
 }
-
 function filterCat(c,el){
   document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
-  el.classList.add('active');
-  currentCat=c;
-  loadNews();
+  el.classList.add('active'); currentCat=c; loadNews();
 }
-
+async function addTeamRequest(){
+  const name=document.getElementById('teamName').value.trim();
+  const city=document.getElementById('teamCity').value.trim();
+  const phone=document.getElementById('teamPhone').value.trim();
+  const msg=document.getElementById('teamMsg');
+  if(!name){ msg.innerText="اكتب اسم الفريق اولاً"; return; }
+  try{
+    await db.collection("TeamRequests").add({name:name,city:city||"البصرة",phone:phone||"",status:"pending",createdAt:new Date()});
+    msg.innerText="✅ تم ارسال طلبك، انتظر موافقة الادمن";
+    document.getElementById('teamName').value=""; document.getElementById('teamCity').value=""; document.getElementById('teamPhone').value="";
+  }catch(e){ msg.innerText="صار خطأ، حاول مرة ثانية"; }
+}
+async function showPending(){
+  const code=document.getElementById('adminCode').value;
+  const list=document.getElementById('pendingList');
+  if(code!=="1234"){ list.innerHTML="❌ الكود غلط"; return; }
+  try{
+    const snap=await db.collection("TeamRequests").where("status","==","pending").get();
+    if(snap.empty){ list.innerHTML="لا توجد طلبات جديدة"; return; }
+    list.innerHTML=snap.docs.map(d=>{ const x=d.data(); return "<div style='padding:10px;border-bottom:1px solid #223'><b>"+x.name+"</b> - "+x.city+" - "+(x.phone||"")+"<br><button onclick=\"approveTeam('"+d.id+"','"+x.name+"','"+x.city+"')\" style='background:#D4AF37;border:none;padding:8px 12px;border-radius:10px;font-weight:800;margin-top:6px'>✅ قبول</button> <button onclick=\"rejectTeam('"+d.id+"')\" style='background:#444;border:none;color:#fff;padding:8px 12px;border-radius:10px;margin-top:6px'>❌ رفض</button></div>"; }).join("");
+  }catch(e){ list.innerHTML="تعذر تحميل الطلبات"; }
+}
+async function approveTeam(id,name,city){
+  await db.collection("Teams").add({name:name,city:city,emoji:"⚽",createdAt:new Date()});
+  await db.collection("TeamRequests").doc(id).update({status:"approved"});
+  alert("تم قبول فريق "+name); showPending(); loadTeams();
+}
+async function rejectTeam(id){
+  await db.collection("TeamRequests").doc(id).update({status:"rejected"});
+  alert("تم رفض الطلب"); showPending();
+}
 loadMatches(); loadTeams(); loadNews(); loadTournaments();
 </script>
 </body>
