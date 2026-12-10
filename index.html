@@ -11,53 +11,74 @@
 *{box-sizing:border-box;font-family:system-ui}
 body{margin:0;background:#0A1628;color:#fff;padding-bottom:85px}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:16px}
+.bell{position:relative;font-size:24px;cursor:pointer;background:none;border:none}
+.bell-badge{position:absolute;top:-4px;left:-4px;background:#E53935;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:10px}
 .hero{margin:16px;padding:20px;background:linear-gradient(135deg,#0A1628,#122A4D);border:1px solid rgba(212,175,55,.55);border-radius:22px;text-align:center}
 .pill{display:inline-block;background:#D4AF37;color:#0A1628;padding:6px 12px;border-radius:20px;font-weight:800;font-size:13px}
 .hero h1{font-size:26px;margin:14px 0 8px}
 .hero p{color:#E8E8E8;line-height:1.6}
 .hero-logo{width:90px;height:90px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;margin-bottom:10px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px}
-.chip{background:#162E4D;color:#fff;border:1px solid #2A4A73;padding:8px 14px;border-radius:20px;white-space:nowrap}
-.chip.active{background:#D4AF37;color:#0A1628;font-weight:800}
 .section{padding:16px}
 .card{background:#122A4D;border-radius:18px;padding:14px;margin-top:10px;line-height:1.7}
 .small{color:#D4AF37;font-weight:800}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#0A1628;display:flex;justify-content:space-around;padding:10px 2px;border-top:1px solid #223;z-index:10}
-.bottom button{background:none;border:none;color:#aaa;font-size:12px;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0A1628;display:flex;justify-content:space-around;padding:10px 2px;border-top:1px solid #223;z-index:10;overflow-x:auto}
+.bottom button{background:none;border:none;color:#aaa;font-size:11px;cursor:pointer;min-width:52px}
 .bottom button.active{color:#D4AF37;font-weight:800}
 .page{display:none}
 .page.active{display:block}
 .match{padding:12px 0;border-bottom:1px solid #223}
 .match b{font-size:16px}
 .match span{color:#B0B0B0;font-size:13px;display:block}
-.news-item{padding:12px 0;border-bottom:1px solid #223}
-.news-item b{display:block;margin-bottom:4px}
-.news-item span{color:#B0B0B0;font-size:13px}
 .setting{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #223}
 .btn-gold{background:#D4AF37;color:#0A1628;border:none;padding:10px 16px;border-radius:12px;font-weight:800;width:100%;margin-top:12px}
+input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #2A4A73;background:#0A1628;color:#fff}
 .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .team-card{background:#1A3A5E;border-radius:16px;padding:14px;text-align:center}
 .team-card .logo{font-size:32px;margin-bottom:6px}
 .team-card b{display:block}
 .team-card span{color:#B0B0B0;font-size:12px}
-input{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #2A4A73;background:#0A1628;color:#fff}
+.player-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.player-card{background:#1A3A5E;border-radius:16px;padding:12px;text-align:center;position:relative}
+.player-card img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37}
+.player-card .num{position:absolute;top:8px;left:8px;background:#D4AF37;color:#0A1628;font-weight:900;padding:4px 8px;border-radius:10px;font-size:13px}
+.player-card b{display:block;margin-top:6px}
+.player-card span{color:#B0B0B0;font-size:12px;display:block}
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:100;align-items:flex-start;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:#122A4D;width:100%;max-width:420px;border-radius:20px;padding:16px;max-height:80vh;overflow-y:auto;margin-top:60px}
+.news-item{padding:12px 0;border-bottom:1px solid #223}
+.news-item b{display:block;margin-bottom:4px}
+.news-item span{color:#B0B0B0;font-size:13px}
+.news-cat{display:inline-block;background:#D4AF37;color:#0A1628;font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;margin-bottom:4px}
 </style>
 </head>
 <body>
-<div class="topbar"><b>أبي صخير الرياضية</b><img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid #D4AF37"></div>
+<div class="topbar">
+<button class="bell" onclick="openNews()">🔔<span class="bell-badge" id="newsCount">•</span></button>
+<b>أبي صخير الرياضية</b>
+<img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid #D4AF37">
+</div>
+
+<!-- نافذة الأخبار - الجرس -->
+<div id="newsModal" class="modal" onclick="if(event.target==this) closeNews()">
+<div class="modal-box">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🔔 الأخبار والإشعارات</h3><button onclick="closeNews()" style="background:none;border:none;color:#fff;font-size:20px">✕</button></div>
+<div style="display:flex;gap:6px;overflow-x:auto;margin-top:12px">
+<button onclick="filterNews('الكل',this)" style="background:#D4AF37;color:#0A1628;border:none;padding:6px 12px;border-radius:20px;font-weight:800">الكل</button>
+<button onclick="filterNews('أخبار محلية',this)" style="background:#162E4D;color:#fff;border:1px solid #2A4A73;padding:6px 12px;border-radius:20px">أخبار محلية</button>
+<button onclick="filterNews('البطولات',this)" style="background:#162E4D;color:#fff;border:1px solid #2A4A73;padding:6px 12px;border-radius:20px">البطولات</button>
+<button onclick="filterNews('تحليلات',this)" style="background:#162E4D;color:#fff;border:1px solid #2A4A73;padding:6px 12px;border-radius:20px">تحليلات</button>
+<button onclick="filterNews('انتقالات',this)" style="background:#162E4D;color:#fff;border:1px solid #2A4A73;padding:6px 12px;border-radius:20px">انتقالات</button>
+</div>
+<div id="newsList" style="margin-top:10px">جاري تحميل الأخبار...</div>
+</div>
+</div>
 
 <div id="page-home" class="page active">
-<div class="hero"><img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG" class="hero-logo"><br><span class="pill">تغطية رياضية متكاملة</span><h1>أبي صخير الرياضية</h1><p>أخبار حصرية، مباريات مباشرة، جداول الترتيب وقائمة الهدافين في مكان واحد</p></div>
-<div class="chips">
-<button class="chip active" onclick="filterCat('الكل',this)">الكل</button>
-<button class="chip" onclick="filterCat('أخبار محلية',this)">أخبار محلية</button>
-<button class="chip" onclick="filterCat('البطولات',this)">البطولات</button>
-<button class="chip" onclick="filterCat('تحليلات',this)">تحليلات</button>
-<button class="chip" onclick="filterCat('انتقالات',this)">انتقالات</button>
-</div>
+<div class="hero"><img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG" class="hero-logo"><br><span class="pill">تغطية رياضية متكاملة</span><h1>أبي صخير الرياضية</h1><p>مباريات، فرق، لاعبين، بطولات، في مكان واحد</p></div>
 <div class="section"><div class="small">تغطية مناطق محافظة البصرة والفرق الشعبية</div><div class="card">البصرة - أبي صخير - الفرق الشعبية</div></div>
 <div class="section"><b>المباريات الجارية والمرتقبة</b><div class="card" id="matches-home">جاري تحميل المباريات...</div></div>
-<div class="section"><b>أحدث الأخبار</b><div class="card" id="news-home">جاري تحميل الأخبار...</div></div>
+<div class="section"><b>أبرز اللاعبين</b><div class="card"><div class="player-grid" id="players-home">جاري تحميل اللاعبين...</div></div></div>
 </div>
 
 <div id="page-matches" class="page">
@@ -78,8 +99,10 @@ input{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid
 </div>
 </div>
 
-<div id="page-news" class="page">
-<div class="section"><h2>📰 الأخبار</h2><div class="card" id="news-all">جاري تحميل الأخبار...</div></div>
+<div id="page-players" class="page">
+<div class="section"><h2>👤 اللاعبين</h2>
+<div class="card"><div>لاعبين الفرق الشعبية - البصرة</div><div class="player-grid" id="players-all">جاري تحميل اللاعبين...</div></div>
+</div>
 </div>
 
 <div id="page-tournaments" class="page">
@@ -97,10 +120,21 @@ input{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid
 <button class="btn-gold" onclick="location.reload()">تحديث البيانات</button>
 </div>
 <div class="card">
-<b>🛡️ موافقات الفرق</b><br><span style="color:#B0B0B0;font-size:13px">هاي بس الك تظهر، المستخدم ما يشوفها</span>
+<b>🛡️ موافقات الفرق</b><br><span style="color:#B0B0B0;font-size:13px">هاي بس الك تظهر</span>
 <input id="adminCode" type="password" placeholder="كود الادمن - 1234">
 <button class="btn-gold" onclick="showPending()">عرض طلبات الفرق</button>
 <div id="pendingList" style="margin-top:10px"></div>
+</div>
+<div class="card">
+<b>➕ اضافة لاعب جديد</b><br><span style="color:#B0B0B0;font-size:13px">اضيف لاعب ويظهر بصفحة اللاعبين مباشرة</span>
+<input id="pName" placeholder="اسم اللاعب - مثال: علي حسين">
+<input id="pNumber" type="number" placeholder="رقم اللاعب - مثال: 10">
+<input id="pAge" type="number" placeholder="العمر - مثال: 22">
+<input id="pTeam" placeholder="الفريق - مثال: المنصة">
+<select id="pPosition"><option>مهاجم</option><option>وسط</option><option>دفاع</option><option>حارس مرمى</option></select>
+<input id="pPhoto" placeholder="رابط صورة اللاعب - اختياري">
+<button class="btn-gold" onclick="addPlayer()">اضافة اللاعب</button>
+<div id="pMsg" style="margin-top:8px;color:#D4AF37;font-size:13px"></div>
 </div>
 <div class="card">تطبيق أبي صخير الرياضية - تغطية رياضية متكاملة لمناطق محافظة البصرة والفرق الشعبية</div>
 </div>
@@ -110,7 +144,7 @@ input{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid
 <button class="active" onclick="showPage('home',this)">🏠<br>الرئيسية</button>
 <button onclick="showPage('matches',this)">⚽<br>المباريات</button>
 <button onclick="showPage('teams',this)">👥<br>الفرق</button>
-<button onclick="showPage('news',this)">📰<br>الأخبار</button>
+<button onclick="showPage('players',this)">👤<br>اللاعبين</button>
 <button onclick="showPage('tournaments',this)">🏆<br>البطولات</button>
 <button onclick="showPage('settings',this)">⚙️<br>الإعدادات</button>
 </div>
@@ -128,13 +162,29 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-let currentCat = "الكل";
+let newsCat="الكل";
 function showPage(name,btn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
   document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   window.scrollTo(0,0);
+}
+function openNews(){ document.getElementById('newsModal').classList.add('open'); loadNews(); document.getElementById('newsCount').style.display='none'; }
+function closeNews(){ document.getElementById('newsModal').classList.remove('open'); }
+function filterNews(c,btn){ newsCat=c; loadNews(); }
+async function loadNews(){
+  const el=document.getElementById('newsList');
+  if(!el) return;
+  try{
+    let q=db.collection("NewsArticle");
+    if(newsCat!=="الكل") q=q.where("category","==",newsCat);
+    let snap=await q.limit(20).get();
+    if(snap.empty) snap=await db.collection("news").limit(20).get();
+    if(snap.empty){ el.innerHTML="لا توجد أخبار حالياً"; return; }
+    el.innerHTML=snap.docs.map(d=>{ const x=d.data(); return "<div class='news-item'><span class='news-cat'>"+(x.category||"أخبار محلية")+"</span><b>"+(x.title||"خبر")+"</b><span>"+(x.description||x.content||"").slice(0,150)+"</span></div>"; }).join("");
+    const badge=document.getElementById('newsCount'); if(badge) badge.innerText=snap.size;
+  }catch(e){ el.innerHTML="تعذر تحميل الأخبار"; }
 }
 async function loadMatches(){
   const els=[document.getElementById('matches-home'),document.getElementById('matches-all')];
@@ -155,17 +205,34 @@ async function loadTeams(){
     el.innerHTML = snap.docs.map(d=>{ const x=d.data(); return "<div class='team-card'><div class='logo'>⚽</div><b>"+(x.name||"فريق")+"</b><span>"+(x.city||"البصرة")+"</span></div>"; }).join("");
   }catch(e){ el.innerHTML="<div class='team-card'><div class='logo'>⚽</div><b>المنصة</b><span>البصرة</span></div>"; }
 }
-async function loadNews(){
-  const els=[document.getElementById('news-home'),document.getElementById('news-all')];
+async function loadPlayers(){
+  const els=[document.getElementById('players-all'),document.getElementById('players-home')];
   try{
-    let q = db.collection("NewsArticle");
-    if(currentCat!=="الكل") q=q.where("category","==",currentCat);
-    let snap = await q.limit(20).get();
-    if(snap.empty) snap = await db.collection("news").limit(20).get();
-    if(snap.empty){ els.forEach(e=>e.innerText="لا توجد أخبار حالياً"); return; }
-    let html = snap.docs.map(d=>{ const x=d.data(); return "<div class='news-item'><b>"+(x.title||"خبر")+"</b><span>"+(x.description||x.content||"").slice(0,120)+"</span></div>"; }).join("");
-    els.forEach(e=>e.innerHTML=html);
-  }catch(e){ els.forEach(el=>el.innerText="تعذر تحميل الأخبار"); }
+    let snap = await db.collection("Players").limit(50).get();
+    if(snap.empty) snap = await db.collection("players").limit(50).get();
+    if(snap.empty){
+      const demo="<div class='player-card'><div class='num'>10</div><img src='https://via.placeholder.com/80?text=MS'><b>علي حسين</b><span>مهاجم - المنصة</span><span>العمر: 22 سنة</span></div><div class='player-card'><div class='num'>7</div><img src='https://via.placeholder.com/80?text=MS'><b>حسين علي</b><span>وسط - الزوراء</span><span>العمر: 24 سنة</span></div>";
+      els.forEach(e=>{ if(e) e.innerHTML=demo; }); return;
+    }
+    let html = snap.docs.map(d=>{ const x=d.data(); const photo=x.photo||x.image||x.photoUrl||"https://via.placeholder.com/80?text=MS"; return "<div class='player-card'><div class='num'>"+(x.number||"-")+"</div><img src='"+photo+"'><b>"+(x.name||"لاعب")+"</b><span>"+(x.position||"لاعب")+" - "+(x.team||"البصرة")+"</span><span>العمر: "+(x.age||"-")+" سنة</span></div>"; }).join("");
+    els.forEach(e=>{ if(e) e.innerHTML=html; });
+  }catch(e){ els.forEach(el=>{ if(el) el.innerHTML="تعذر تحميل اللاعبين"; }); }
+}
+async function addPlayer(){
+  const name=document.getElementById('pName').value.trim();
+  const number=document.getElementById('pNumber').value.trim();
+  const age=document.getElementById('pAge').value.trim();
+  const team=document.getElementById('pTeam').value.trim();
+  const position=document.getElementById('pPosition').value;
+  const photo=document.getElementById('pPhoto').value.trim();
+  const msg=document.getElementById('pMsg');
+  if(!name){ msg.innerText="اكتب اسم اللاعب اولاً"; return; }
+  try{
+    await db.collection("Players").add({name:name,number:number||"-",age:age||"-",team:team||"البصرة",position:position,photo:photo||"",createdAt:new Date()});
+    msg.innerText="✅ تم اضافة اللاعب "+name;
+    document.getElementById('pName').value=""; document.getElementById('pNumber').value=""; document.getElementById('pAge').value=""; document.getElementById('pTeam').value=""; document.getElementById('pPhoto').value="";
+    loadPlayers();
+  }catch(e){ msg.innerText="صار خطأ، حاول مرة ثانية"; }
 }
 async function loadTournaments(){
   const el=document.getElementById('tournaments');
@@ -175,10 +242,6 @@ async function loadTournaments(){
     if(snap.empty){ el.innerHTML="<div class='match'><b>دوري البصرة</b><span>البطولة الرئيسية</span></div><div class='match'><b>كأس البصرة</b><span>بطولة الكأس</span></div>"; return; }
     el.innerHTML = snap.docs.map(d=>{ const x=d.data(); return "<div class='match'><b>"+(x.name||"بطولة")+"</b><span>"+(x.description||"البصرة")+"</span></div>"; }).join("");
   }catch(e){ el.innerHTML="<div class='match'><b>دوري البصرة</b><span>البطولة الرئيسية</span></div>"; }
-}
-function filterCat(c,el){
-  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
-  el.classList.add('active'); currentCat=c; loadNews();
 }
 async function addTeamRequest(){
   const name=document.getElementById('teamName').value.trim();
@@ -211,7 +274,7 @@ async function rejectTeam(id){
   await db.collection("TeamRequests").doc(id).update({status:"rejected"});
   alert("تم رفض الطلب"); showPending();
 }
-loadMatches(); loadTeams(); loadNews(); loadTournaments();
+loadMatches(); loadTeams(); loadPlayers(); loadTournaments(); loadNews();
 </script>
 </body>
 </html>
