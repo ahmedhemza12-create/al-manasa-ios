@@ -45,11 +45,14 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 .player-card span{color:#B0B0B0;font-size:12px;display:block}
 .modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:100;align-items:flex-start;justify-content:center;padding:20px}
 .modal.open{display:flex}
-.modal-box{background:#122A4D;width:100%;max-width:420px;border-radius:20px;padding:16px;max-height:80vh;overflow-y:auto;margin-top:60px}
+.modal-box{background:#122A4D;width:100%;max-width:420px;border-radius:20px;padding:16px;max-height:85vh;overflow-y:auto;margin-top:40px}
 .news-item{padding:12px 0;border-bottom:1px solid #223}
 .news-item b{display:block;margin-bottom:4px}
 .news-item span{color:#B0B0B0;font-size:13px}
-.news-cat{display:inline-block;background:#D4AF37;color:#0A1628;font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;margin-bottom:4px}
+.photo-preview{width:90px;height:90px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;display:block;margin:10px auto}
+.photo-btn{display:block;text-align:center;background:#1A3A5E;border:1px dashed #D4AF37;color:#D4AF37;padding:14px;border-radius:14px;font-weight:800;cursor:pointer;margin-top:8px}
+.pending-card{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #223}
+.pending-card img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:1px solid #D4AF37}
 </style>
 </head>
 <body>
@@ -59,18 +62,27 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 <img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid #D4AF37">
 </div>
 
-<!-- نافذة الأخبار - الجرس -->
 <div id="newsModal" class="modal" onclick="if(event.target==this) closeNews()">
 <div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🔔 الأخبار والإشعارات</h3><button onclick="closeNews()" style="background:none;border:none;color:#fff;font-size:20px">✕</button></div>
-<div style="display:flex;gap:6px;overflow-x:auto;margin-top:12px">
-<button onclick="filterNews('الكل',this)" style="background:#D4AF37;color:#0A1628;border:none;padding:6px 12px;border-radius:20px;font-weight:800">الكل</button>
-<button onclick="filterNews('أخبار محلية',this)" style="background:#162E4D;color:#fff;border:1px solid #2A4A73;padding:6px 12px;border-radius:20px">أخبار محلية</button>
-<button onclick="filterNews('البطولات',this)" style="background:#162E4D;color:#fff;border:1px solid #2A4A73;padding:6px 12px;border-radius:20px">البطولات</button>
-<button onclick="filterNews('تحليلات',this)" style="background:#162E4D;color:#fff;border:1px solid #2A4A73;padding:6px 12px;border-radius:20px">تحليلات</button>
-<button onclick="filterNews('انتقالات',this)" style="background:#162E4D;color:#fff;border:1px solid #2A4A73;padding:6px 12px;border-radius:20px">انتقالات</button>
-</div>
 <div id="newsList" style="margin-top:10px">جاري تحميل الأخبار...</div>
+</div>
+</div>
+
+<div id="addPlayerModal" class="modal" onclick="if(event.target==this) closeAddPlayer()">
+<div class="modal-box">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">➕ اضافة لاعب جديد</h3><button onclick="closeAddPlayer()" style="background:none;border:none;color:#fff;font-size:20px">✕</button></div>
+<div style="font-size:12px;color:#FFD700;text-align:center;margin-top:6px">⚠️ اللاعب ما يطلع الا بعد موافقة الادمن</div>
+<img id="photoPreview" class="photo-preview" src="https://via.placeholder.com/90?text=MS">
+<label class="photo-btn">📸 اضغط هنا واختار صورة من جوالك<input type="file" id="pFile" accept="image/*" style="display:none" onchange="previewPhoto(this)"></label>
+<div style="text-align:center;font-size:12px;color:#B0B0B0;margin-top:6px">بدون رابط - الصورة تنحفظ داخل التطبيق</div>
+<input id="pName" placeholder="اسم اللاعب * - مثال: أحمد حمزة">
+<input id="pNumber" type="number" placeholder="رقم اللاعب - مثال: 1">
+<input id="pAge" type="number" placeholder="العمر - مثال: 19">
+<input id="pTeam" placeholder="الفريق - مثال: نجوم الغدير">
+<select id="pPosition"><option>حارس مرمى</option><option>مهاجم</option><option>وسط</option><option>دفاع</option></select>
+<button class="btn-gold" onclick="addPlayerRequest()">📩 ارسال طلب اضافة لاعب</button>
+<div id="pMsg" style="margin-top:8px;color:#D4AF37;font-size:13px;text-align:center"></div>
 </div>
 </div>
 
@@ -101,6 +113,8 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 
 <div id="page-players" class="page">
 <div class="section"><h2>👤 اللاعبين</h2>
+<button class="btn-gold" onclick="openAddPlayer()">➕ اضافة لاعب جديد - بموافقة الادمن</button>
+<div style="font-size:12px;color:#B0B0B0;text-align:center;margin-top:6px">اي لاعب تضيفه يروح للادمن اولاً، وبعد الموافقة يطلع هنا</div>
 <div class="card"><div>لاعبين الفرق الشعبية - البصرة</div><div class="player-grid" id="players-all">جاري تحميل اللاعبين...</div></div>
 </div>
 </div>
@@ -119,23 +133,14 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 <div class="setting"><span>المشروع</span><span>almanasa-75ae9</span></div>
 <button class="btn-gold" onclick="location.reload()">تحديث البيانات</button>
 </div>
+
 <div class="card">
-<b>🛡️ موافقات الفرق</b><br><span style="color:#B0B0B0;font-size:13px">هاي بس الك تظهر</span>
+<b>🛡️ لوحة الادمن - موافقات</b><br><span style="color:#B0B0B0;font-size:13px">هاي بس الك تظهر، المستخدم ما يشوفها</span>
 <input id="adminCode" type="password" placeholder="كود الادمن - 1234">
-<button class="btn-gold" onclick="showPending()">عرض طلبات الفرق</button>
+<button class="btn-gold" onclick="showPendingAll()">عرض كل الطلبات المعلقة</button>
 <div id="pendingList" style="margin-top:10px"></div>
 </div>
-<div class="card">
-<b>➕ اضافة لاعب جديد</b><br><span style="color:#B0B0B0;font-size:13px">اضيف لاعب ويظهر بصفحة اللاعبين مباشرة</span>
-<input id="pName" placeholder="اسم اللاعب - مثال: علي حسين">
-<input id="pNumber" type="number" placeholder="رقم اللاعب - مثال: 10">
-<input id="pAge" type="number" placeholder="العمر - مثال: 22">
-<input id="pTeam" placeholder="الفريق - مثال: المنصة">
-<select id="pPosition"><option>مهاجم</option><option>وسط</option><option>دفاع</option><option>حارس مرمى</option></select>
-<input id="pPhoto" placeholder="رابط صورة اللاعب - اختياري">
-<button class="btn-gold" onclick="addPlayer()">اضافة اللاعب</button>
-<div id="pMsg" style="margin-top:8px;color:#D4AF37;font-size:13px"></div>
-</div>
+
 <div class="card">تطبيق أبي صخير الرياضية - تغطية رياضية متكاملة لمناطق محافظة البصرة والفرق الشعبية</div>
 </div>
 </div>
@@ -162,7 +167,7 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-let newsCat="الكل";
+let tempPhoto="";
 function showPage(name,btn){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
@@ -172,18 +177,34 @@ function showPage(name,btn){
 }
 function openNews(){ document.getElementById('newsModal').classList.add('open'); loadNews(); document.getElementById('newsCount').style.display='none'; }
 function closeNews(){ document.getElementById('newsModal').classList.remove('open'); }
-function filterNews(c,btn){ newsCat=c; loadNews(); }
+function openAddPlayer(){ document.getElementById('addPlayerModal').classList.add('open'); }
+function closeAddPlayer(){ document.getElementById('addPlayerModal').classList.remove('open'); }
+function previewPhoto(input){
+  if(!input.files || !input.files[0]) return;
+  const file=input.files[0];
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const img=new Image();
+    img.onload=function(){
+      const canvas=document.createElement('canvas');
+      const max=300; let w=img.width, h=img.height;
+      if(w>h){ if(w>max){ h=h*max/w; w=max; } } else { if(h>max){ w=w*max/h; h=max; } }
+      canvas.width=w; canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      tempPhoto=canvas.toDataURL('image/jpeg',0.7);
+      document.getElementById('photoPreview').src=tempPhoto;
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
 async function loadNews(){
   const el=document.getElementById('newsList');
-  if(!el) return;
   try{
-    let q=db.collection("NewsArticle");
-    if(newsCat!=="الكل") q=q.where("category","==",newsCat);
-    let snap=await q.limit(20).get();
+    let snap=await db.collection("NewsArticle").limit(20).get();
     if(snap.empty) snap=await db.collection("news").limit(20).get();
     if(snap.empty){ el.innerHTML="لا توجد أخبار حالياً"; return; }
-    el.innerHTML=snap.docs.map(d=>{ const x=d.data(); return "<div class='news-item'><span class='news-cat'>"+(x.category||"أخبار محلية")+"</span><b>"+(x.title||"خبر")+"</b><span>"+(x.description||x.content||"").slice(0,150)+"</span></div>"; }).join("");
-    const badge=document.getElementById('newsCount'); if(badge) badge.innerText=snap.size;
+    el.innerHTML=snap.docs.map(d=>{ const x=d.data(); return "<div class='news-item'><b>"+(x.title||"خبر")+"</b><span>"+(x.description||x.content||"").slice(0,150)+"</span></div>"; }).join("");
   }catch(e){ el.innerHTML="تعذر تحميل الأخبار"; }
 }
 async function loadMatches(){
@@ -211,28 +232,29 @@ async function loadPlayers(){
     let snap = await db.collection("Players").limit(50).get();
     if(snap.empty) snap = await db.collection("players").limit(50).get();
     if(snap.empty){
-      const demo="<div class='player-card'><div class='num'>10</div><img src='https://via.placeholder.com/80?text=MS'><b>علي حسين</b><span>مهاجم - المنصة</span><span>العمر: 22 سنة</span></div><div class='player-card'><div class='num'>7</div><img src='https://via.placeholder.com/80?text=MS'><b>حسين علي</b><span>وسط - الزوراء</span><span>العمر: 24 سنة</span></div>";
+      const demo="<div class='player-card'><div class='num'>1</div><img src='https://via.placeholder.com/80?text=MS'><b>أحمد حمزة</b><span>حارس مرمى - نجوم الغدير</span><span>العمر: 19 سنة</span></div>";
       els.forEach(e=>{ if(e) e.innerHTML=demo; }); return;
     }
     let html = snap.docs.map(d=>{ const x=d.data(); const photo=x.photo||x.image||x.photoUrl||"https://via.placeholder.com/80?text=MS"; return "<div class='player-card'><div class='num'>"+(x.number||"-")+"</div><img src='"+photo+"'><b>"+(x.name||"لاعب")+"</b><span>"+(x.position||"لاعب")+" - "+(x.team||"البصرة")+"</span><span>العمر: "+(x.age||"-")+" سنة</span></div>"; }).join("");
     els.forEach(e=>{ if(e) e.innerHTML=html; });
   }catch(e){ els.forEach(el=>{ if(el) el.innerHTML="تعذر تحميل اللاعبين"; }); }
 }
-async function addPlayer(){
+async function addPlayerRequest(){
   const name=document.getElementById('pName').value.trim();
   const number=document.getElementById('pNumber').value.trim();
   const age=document.getElementById('pAge').value.trim();
   const team=document.getElementById('pTeam').value.trim();
   const position=document.getElementById('pPosition').value;
-  const photo=document.getElementById('pPhoto').value.trim();
   const msg=document.getElementById('pMsg');
-  if(!name){ msg.innerText="اكتب اسم اللاعب اولاً"; return; }
+  if(!name){ msg.innerText="❌ اكتب اسم اللاعب اولاً"; return; }
+  if(!tempPhoto){ msg.innerText="❌ اختار صورة اللاعب اولاً"; return; }
+  msg.innerText="جاري ارسال الطلب...";
   try{
-    await db.collection("Players").add({name:name,number:number||"-",age:age||"-",team:team||"البصرة",position:position,photo:photo||"",createdAt:new Date()});
-    msg.innerText="✅ تم اضافة اللاعب "+name;
-    document.getElementById('pName').value=""; document.getElementById('pNumber').value=""; document.getElementById('pAge').value=""; document.getElementById('pTeam').value=""; document.getElementById('pPhoto').value="";
-    loadPlayers();
-  }catch(e){ msg.innerText="صار خطأ، حاول مرة ثانية"; }
+    await db.collection("PlayerRequests").add({name:name,number:number||"-",age:age||"-",team:team||"البصرة",position:position,photo:tempPhoto,status:"pending",createdAt:new Date()});
+    msg.innerText="✅ تم ارسال طلبك، انتظر موافقة الادمن";
+    document.getElementById('pName').value=""; document.getElementById('pNumber').value=""; document.getElementById('pAge').value=""; document.getElementById('pTeam').value=""; tempPhoto=""; document.getElementById('photoPreview').src="https://via.placeholder.com/90?text=MS"; document.getElementById('pFile').value="";
+    setTimeout(()=>{ closeAddPlayer(); msg.innerText=""; },1500);
+  }catch(e){ msg.innerText="❌ صار خطأ - تأكد ان الـ API_KEY صحيح"; }
 }
 async function loadTournaments(){
   const el=document.getElementById('tournaments');
@@ -255,24 +277,42 @@ async function addTeamRequest(){
     document.getElementById('teamName').value=""; document.getElementById('teamCity').value=""; document.getElementById('teamPhone').value="";
   }catch(e){ msg.innerText="صار خطأ، حاول مرة ثانية"; }
 }
-async function showPending(){
+async function showPendingAll(){
   const code=document.getElementById('adminCode').value;
   const list=document.getElementById('pendingList');
   if(code!=="1234"){ list.innerHTML="❌ الكود غلط"; return; }
+  list.innerHTML="جاري تحميل الطلبات...";
   try{
-    const snap=await db.collection("TeamRequests").where("status","==","pending").get();
-    if(snap.empty){ list.innerHTML="لا توجد طلبات جديدة"; return; }
-    list.innerHTML=snap.docs.map(d=>{ const x=d.data(); return "<div style='padding:10px;border-bottom:1px solid #223'><b>"+x.name+"</b> - "+x.city+" - "+(x.phone||"")+"<br><button onclick=\"approveTeam('"+d.id+"','"+x.name+"','"+x.city+"')\" style='background:#D4AF37;border:none;padding:8px 12px;border-radius:10px;font-weight:800;margin-top:6px'>✅ قبول</button> <button onclick=\"rejectTeam('"+d.id+"')\" style='background:#444;border:none;color:#fff;padding:8px 12px;border-radius:10px;margin-top:6px'>❌ رفض</button></div>"; }).join("");
+    const snapPlayers=await db.collection("PlayerRequests").where("status","==","pending").get();
+    const snapTeams=await db.collection("TeamRequests").where("status","==","pending").get();
+    let html="<b>👤 طلبات اللاعبين ("+snapPlayers.size+")</b><br>";
+    if(snapPlayers.empty) html+="لا توجد طلبات لاعبين<br><br>";
+    else html+=snapPlayers.docs.map(d=>{ const x=d.data(); return "<div class='pending-card'><img src='"+(x.photo||"https://via.placeholder.com/50?text=MS")+"'><div style='flex:1'><b>"+x.name+" - رقم "+x.number+"</b><br><span style='font-size:12px;color:#B0B0B0'>"+x.position+" - "+x.team+" - العمر "+x.age+"</span></div><button onclick=\"approvePlayer('"+d.id+"')\" style='background:#D4AF37;border:none;padding:8px 10px;border-radius:10px;font-weight:800'>✅</button> <button onclick=\"rejectPlayer('"+d.id+"')\" style='background:#444;border:none;color:#fff;padding:8px 10px;border-radius:10px'>❌</button></div>"; }).join("");
+    html+="<br><b>👥 طلبات الفرق ("+snapTeams.size+")</b><br>";
+    if(snapTeams.empty) html+="لا توجد طلبات فرق";
+    else html+=snapTeams.docs.map(d=>{ const x=d.data(); return "<div style='padding:10px 0;border-bottom:1px solid #223'><b>"+x.name+"</b> - "+x.city+" - "+(x.phone||"")+"<br><button onclick=\"approveTeam('"+d.id+"','"+x.name+"','"+x.city+"')\" style='background:#D4AF37;border:none;padding:8px 12px;border-radius:10px;font-weight:800;margin-top:6px'>✅ قبول</button> <button onclick=\"rejectTeam('"+d.id+"')\" style='background:#444;border:none;color:#fff;padding:8px 12px;border-radius:10px;margin-top:6px'>❌ رفض</button></div>"; }).join("");
+    list.innerHTML=html;
   }catch(e){ list.innerHTML="تعذر تحميل الطلبات"; }
+}
+async function approvePlayer(id){
+  const doc=await db.collection("PlayerRequests").doc(id).get();
+  const x=doc.data();
+  await db.collection("Players").add({name:x.name,number:x.number,age:x.age,team:x.team,position:x.position,photo:x.photo,createdAt:new Date()});
+  await db.collection("PlayerRequests").doc(id).update({status:"approved"});
+  alert("تم قبول اللاعب "+x.name); showPendingAll(); loadPlayers();
+}
+async function rejectPlayer(id){
+  await db.collection("PlayerRequests").doc(id).update({status:"rejected"});
+  alert("تم رفض اللاعب"); showPendingAll();
 }
 async function approveTeam(id,name,city){
   await db.collection("Teams").add({name:name,city:city,emoji:"⚽",createdAt:new Date()});
   await db.collection("TeamRequests").doc(id).update({status:"approved"});
-  alert("تم قبول فريق "+name); showPending(); loadTeams();
+  alert("تم قبول فريق "+name); showPendingAll(); loadTeams();
 }
 async function rejectTeam(id){
   await db.collection("TeamRequests").doc(id).update({status:"rejected"});
-  alert("تم رفض الطلب"); showPending();
+  alert("تم رفض الطلب"); showPendingAll();
 }
 loadMatches(); loadTeams(); loadPlayers(); loadTournaments(); loadNews();
 </script>
