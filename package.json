@@ -1,0 +1,10 @@
+{
+  "name": "almanasa-app",
+  "version": "1.0.0",
+  "description": "منصة ابي صخير الرياضية",
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/ios": "^6.0.0"
+  }
+}
