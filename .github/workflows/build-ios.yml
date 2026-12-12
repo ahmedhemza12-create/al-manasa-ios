@@ -1,0 +1,33 @@
+name: Build iOS IPA
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: npm install
+      - name: Add iOS platform
+        run: npx cap add ios
+      - name: Sync
+        run: npx cap sync ios
+      - name: Build IPA - Unsigned
+        run: |
+          cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO -derivedDataPath build
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r AlManasa.ipa Payload
+          cp AlManasa.ipa ../../
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlManasa-IPA
+          path: AlManasa.ipa
