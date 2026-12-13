@@ -1,33 +1,39 @@
 name: Build iOS IPA
+
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: macos-15-intel
     steps:
-      - uses: actions/checkout@v4
-      - name: Setup Node
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: 20
+
       - name: Install dependencies
         run: npm install
+
+      - name: Install TypeScript
+        run: npm install -D typescript
+
       - name: Add iOS platform
         run: npx cap add ios
-      - name: Sync
+
+      - name: Sync iOS
         run: npx cap sync ios
-      - name: Build IPA - Unsigned
+
+      - name: Build iOS IPA
         run: |
-          cd ios/App
-          xcodebuild -project App.xcodeproj -scheme App -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO -derivedDataPath build
-          mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
-          zip -r AlManasa.ipa Payload
-          cp AlManasa.ipa ../../
-      - name: Upload IPA
-        uses: actions/upload-artifact@v4
-        with:
-          name: AlManasa-IPA
-          path: AlManasa.ipa
+          xcodebuild -project ios/App/App.xcodeproj \
+            -scheme App \
+            -sdk iphoneos \
+            -configuration Release \
+            -allowProvisioningUpdates \
+            -archivePath $RUNNER_TEMP/App.xcarchive archive
