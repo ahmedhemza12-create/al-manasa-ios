@@ -21,7 +21,7 @@ jobs:
         run: npm install
 
       - name: Install TypeScript
-        run: npm install -D typescript
+        run: npm install -D typescript@5.4.5
 
       - name: Add iOS platform
         run: npx cap add ios
