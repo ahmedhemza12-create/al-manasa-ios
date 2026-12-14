@@ -12,7 +12,7 @@ button{background:#D4AF37;color:#000;border:none;padding:16px 20px;border-radius
 </head>
 <body>
 <h2>📋 نسخ معلومات صديقي</h2>
-<p style="color:#aaa">راح تنسخ: فرق + لاعبين + مدربين + مباريات + بطولات + اخبار</p>
+<p style="color:#aaa">راح تنسخ: فرق + لاعبين + مباريات + بطولات + ترتيب + اخبار</p>
 <button onclick="copyAll()">🚀 نسخ الكل من صديقي</button>
 <div class="card" id="log">جاهز... دوس الزر 👆</div>
 
@@ -68,7 +68,8 @@ async function copyAll(){
   try{ await srcApp.auth().signInAnonymously(); }catch(e){}
   try{ await dstApp.auth().signInAnonymously(); }catch(e){}
 
-  const cols = ["Teams","Players","Coaches","Matches","Tournaments","NewsArticle","News","tournaments","teams","players","coaches","matches"];
+  // === التغيرات الجديدة: ضفنا standings و news ===
+  const cols = ["teams","players","matches","tournaments","standings","news","users","admins"];
   let total=0;
   for(const col of cols){
     total += await copyCollection(col);
