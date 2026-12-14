@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نسخ من صديقي</title>
+<style>
+body{background:#070F1F;color:#fff;font-family:system-ui;text-align:center;padding:20px}
+button{background:#D4AF37;color:#000;border:none;padding:16px 20px;border-radius:14px;font-weight:800;font-size:16px;width:100%;cursor:pointer;margin-top:12px}
+.card{background:#122A4D;border:1px solid #223B5E;border-radius:18px;padding:16px;margin-top:14px;text-align:right;line-height:1.8;font-size:14px}
+</style>
+</head>
+<body>
+<h2>📋 نسخ معلومات صديقي</h2>
+<p style="color:#aaa">راح تنسخ: فرق + لاعبين + مدربين + مباريات + بطولات + اخبار</p>
+<button onclick="copyAll()">🚀 نسخ الكل من صديقي</button>
+<div class="card" id="log">جاهز... دوس الزر 👆</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script>
+// === مصدر: صديقك ===
+const sourceConfig = {
+  apiKey: "AIzaSyDORji10SDCtBGlCN_nWadiOkKwSvyyCIQ",
+  authDomain: "alam-abu-skhair.firebaseapp.com",
+  projectId: "alam-abu-skhair",
+  storageBucket: "alam-abu-skhair.firebasestorage.app",
+  messagingSenderId: "1007124070567",
+  appId: "1:1007124070567:web:049085f0711a6ac3af9b82"
+};
+// === وجهة: انت ===
+const destConfig = {
+  apiKey: "AIzaSyDy_DkWbrkNxuMLWOgexeV3__Ms_MGap3E",
+  authDomain: "almanasa-75ae9.firebaseapp.com",
+  projectId: "almanasa-75ae9",
+  storageBucket: "almanasa-75ae9.firebasestorage.app",
+  messagingSenderId: "116207646306",
+  appId: "1:116207646306:web:53a4b8945d0bff1200433b"
+};
+
+const srcApp = firebase.initializeApp(sourceConfig, "source");
+const dstApp = firebase.initializeApp(destConfig, "dest");
+const srcDb = srcApp.firestore();
+const dstDb = dstApp.firestore();
+
+function log(t){ document.getElementById('log').innerHTML += "<br>" + t; }
+
+async function copyCollection(name){
+  try{
+    const snap = await srcDb.collection(name).get();
+    if(snap.empty){ log("⚠️ "+name+" فارغ عند صديقك"); return 0; }
+    let c=0;
+    for(const doc of snap.docs){
+      await dstDb.collection(name).add(doc.data());
+      c++;
+    }
+    log("✅ "+name+" : تم نسخ "+c);
+    return c;
+  }catch(e){
+    log("❌ "+name+" خطأ: "+e.message);
+    return 0;
+  }
+}
+
+async function copyAll(){
+  document.getElementById('log').innerHTML = "جاري النسخ... لا تسكر الصفحة";
+  try{ await srcApp.auth().signInAnonymously(); }catch(e){}
+  try{ await dstApp.auth().signInAnonymously(); }catch(e){}
+
+  const cols = ["Teams","Players","Coaches","Matches","Tournaments","NewsArticle","News","tournaments","teams","players","coaches","matches"];
+  let total=0;
+  for(const col of cols){
+    total += await copyCollection(col);
+  }
+  log("<br><b style='color:#D4AF37'>🎉 خلص! تم نسخ "+total+" عنصر. روح افتح تطبيقك الرئيسي</b>");
+  alert("تم النسخ! افتح تطبيقك");
+}
+</script>
+</body>
+</html>
