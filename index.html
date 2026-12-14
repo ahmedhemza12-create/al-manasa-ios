@@ -2,65 +2,54 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>منصة أبي صخير الرياضية</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A1B2E">
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system}
 body{margin:0;background:#0A1B2E;color:#fff;padding-bottom:90px;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
 .top{position:sticky;top:0;z-index:20;background:#0A1B2E;padding:14px 16px 0}
 .top-row{display:flex;justify-content:space-between;align-items:center}
-.top-row h1{font-size:17px;margin:0;font-weight:700}
+.top-row h1{font-size:17px;margin:0}
 .top-row img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid #D4AF37}
-.bell{width:34px;height:34px;background:#D4AF37;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;position:relative}
+.bell{width:34px;height:34px;background:#D4AF37;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
 .tabs{display:flex;margin-top:14px;border-bottom:1px solid #223B5E}
 .tabs button{flex:1;background:none;border:none;color:#8A9AB5;padding:12px 4px;font-size:14px;font-weight:700;cursor:pointer}
 .tabs button.active{color:#D4AF37;border-bottom:3px solid #D4AF37}
 .search{margin:14px 16px 0;background:#0F2740;border:1px solid #223B5E;border-radius:16px;display:flex;align-items:center;padding:12px 14px;gap:8px}
-.search input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:14px;text-align:right}
-.search input::placeholder{color:#7A8AA0}
+.search input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:14px}
 .filters{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 2px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
 .filters button{white-space:nowrap;background:#0F2740;border:1px solid #223B5E;color:#B0B0B0;padding:9px 16px;border-radius:12px;font-size:13px;cursor:pointer}
-.filters button.active{background:#D4AF37;color:#000;border-color:#D4AF37;font-weight:800}
+.filters button.active{background:#D4AF37;color:#000;font-weight:800}
 .add-team{margin:12px 16px;background:#D4AF37;color:#000;border-radius:14px;padding:13px;text-align:center;font-weight:800;font-size:14px;cursor:pointer}
-.status-row{display:flex;gap:10px;overflow-x:auto;padding:10px 16px 4px;scrollbar-width:none}
-.status-row::-webkit-scrollbar{display:none}
-.status-card{min-width:230px;background:#132A44;border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center}
-.status-card .st{flex:1}
-.status-card b{font-size:14px}
-.status-card span{font-size:12px;color:#8A9AB5;display:block;line-height:1.6}
 .team-card{background:#132A44;border-radius:18px;padding:14px;margin:12px 16px;display:flex;gap:12px;align-items:center}
-.team-card .logo{width:58px;height:58px;min-width:58px;border-radius:50%;background:#0A1628;border:2px solid #D4AF37;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#D4AF37;overflow:hidden}
+.team-card .logo{width:58px;height:58px;min-width:58px;border-radius:50%;background:#0A1628;border:2px solid #D4AF37;display:flex;align-items:center;justify-content:center;font-weight:800;color:#D4AF37;overflow:hidden}
 .team-card .logo img{width:100%;height:100%;object-fit:cover}
 .team-card .info{flex:1}
 .team-card .info b{font-size:16px}
 .team-card .info span{font-size:12px;color:#8A9AB5;display:block;line-height:1.7}
-.team-card .cup{width:40px;text-align:center}
-.team-card .cup div{font-size:20px}
-.team-card .cup span{color:#D4AF37;font-weight:800}
 .player-card{background:#132A44;border-radius:18px;padding:14px;margin:12px 16px;display:flex;gap:12px;align-items:center}
 .player-card .num{width:58px;height:58px;min-width:58px;border-radius:14px;background:#D4AF37;color:#000;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}
 .player-card .info{flex:1}
 .player-card .info b{font-size:15px}
 .player-card .info span{font-size:12px;color:#8A9AB5;display:block;line-height:1.6}
-.player-card .info .gold{color:#D4AF37}
-.player-card .rate{background:#1A3A5E;border:1px solid #D4AF37;color:#D4AF37;border-radius:10px;padding:6px 8px;font-size:12px;font-weight:800;text-align:center}
+.player-card .gold{color:#D4AF37}
+.player-card .rate{background:#1A3A5E;border:1px solid #D4AF37;color:#D4AF37;border-radius:10px;padding:6px 8px;font-size:12px;font-weight:800}
 .match-card{background:#1B3A5E;border-radius:18px;padding:14px;margin:12px 16px}
-.match-card .head{display:flex;justify-content:space-between;font-size:12px;color:#D4AF37}
 .vs{display:flex;align-items:center;justify-content:space-between;margin:14px 0}
 .vs-team{flex:1;text-align:center}
-.vs-team .c{width:48px;height:48px;border-radius:50%;background:#0A1628;border:1px solid #2A4A73;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:12px}
+.vs-team .c{width:48px;height:48px;border-radius:50%;background:#0A1628;border:1px solid #2A4A73;display:flex;align-items:center;justify-content:center;margin:0 auto 6px}
 .vs-team b{font-size:13px}
 .vs-team span{font-size:11px;color:#8A9AB5;display:block}
 .vs-mid{font-size:18px;font-weight:900;color:#D4AF37;text-align:center}
 .vs-mid span{font-size:11px;color:#8A9AB5;display:block;font-weight:400}
-.section{padding:14px 16px}
 .card{background:#132A44;border-radius:18px;padding:14px;margin-top:10px}
 input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #2A4A73;background:#0A1628;color:#fff;outline:none}
 .btn-gold{background:#D4AF37;color:#000;border:none;padding:13px;border-radius:13px;font-weight:800;width:100%;margin-top:10px;cursor:pointer}
 .btn-blue{background:#1A3A5E;color:#fff;border:1px solid #D4AF37;padding:12px;border-radius:13px;font-weight:800;width:100%;margin-top:8px;cursor:pointer}
-.btn-red{background:#E53935;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:800;cursor:pointer}
 .btn-google{background:#fff;color:#000;border:none;padding:14px;border-radius:14px;font-weight:800;width:100%;margin-top:12px;cursor:pointer}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
@@ -69,17 +58,13 @@ input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1p
 .bottom button{background:none;border:none;color:#8A9AB5;font-size:11px;cursor:pointer;min-width:56px;padding:8px;border-radius:14px}
 .bottom button.active{color:#000;background:#D4AF37;font-weight:800}
 .bottom button span{font-size:20px;display:block}
-.page{display:none}
-.page.active{display:block}
+.page{display:none}.page.active{display:block}
 .login{position:fixed;inset:0;background:#0A1B2E;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
 .login.hidden{display:none}
-.tour-tab{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
-.tour-tab::-webkit-scrollbar{display:none}
+.tour-tab{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}.tour-tab::-webkit-scrollbar{display:none}
 .tour-tab button{white-space:nowrap;background:#0F2740;border:1px solid #223B5E;color:#B0B0B0;padding:9px 14px;border-radius:12px;font-size:13px;cursor:pointer}
 .tour-tab button.active{background:#D4AF37;color:#000;font-weight:800}
-table{width:100%;border-collapse:collapse;font-size:13px}
-table th{color:#D4AF37;padding:9px 4px;border-bottom:1px solid #2A4A73;text-align:center}
-table td{padding:10px 4px;border-bottom:1px solid #1E3A5E;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:13px}table th{color:#D4AF37;padding:9px 4px;border-bottom:1px solid #2A4A73;text-align:center}table td{padding:10px 4px;border-bottom:1px solid #1E3A5E;text-align:center}
 .rank{background:#D4AF37;color:#000;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
 .del-btn{background:#E53935;color:#fff;border:none;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;margin-top:6px}
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#D4AF37;color:#000;padding:10px 18px;border-radius:20px;font-weight:800;font-size:13px;z-index:300;display:none}
@@ -88,92 +73,26 @@ table td{padding:10px 4px;border-bottom:1px solid #1E3A5E;text-align:center}
 </head>
 <body>
 <div id="toast" class="toast"></div>
-<div id="loginScreen" class="login">
-<img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37">
-<h1 style="margin:16px 0 8px">منصة أبي صخير الرياضية</h1>
-<p style="color:#8A9AB5;line-height:1.7;font-size:14px">أهلاً بيك 👋<br>سجل دخول وشوف فرق منطقتك</p>
-<button class="btn-google" onclick="loginWithGoogle()">G تسجيل الدخول بـ Google</button>
-<button class="btn-blue" onclick="enterAsGuest()">👋 دخول كضيف - شوف الفرق بدون تسجيل</button>
-<div id="loginMsg" style="margin-top:12px;color:#FFD700;font-size:13px"></div>
-</div>
-
-<div class="top">
-<div class="top-row"><div style="display:flex;gap:10px;align-items:center"><div class="bell">22</div><h1>منصة أبي صخير الرياضية</h1></div><img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG"></div>
-</div>
-
-<!-- الرئيسية = الفرق + اللاعبين -->
-<div id="page-home" class="page active">
-<div class="tabs"><button id="tabTeamsBtn" class="active" onclick="showHomeTab('teams')">الفرق الشهرة</button><button id="tabPlayersBtn" onclick="showHomeTab('players')">اللاعبون والنجوم</button></div>
-<div id="homeTeamsView">
-<div class="search"><span>🔍</span><input id="searchTeam" placeholder="ابحث عن نادٍ أو مدينة..." oninput="doSearchTeam(this.value)"><span onclick="openNews()" style="cursor:pointer">🔔</span></div>
-<div class="add-team" onclick="openAddTeam()">➕ أضف فريقك في البصرة (بانتظار موافقة الإدارة)</div>
-<div class="status-row" id="statusRow"></div>
-<div class="filters"><button class="active" onclick="filterTeams('all',this)">الكل</button><button onclick="filterTeams('مركز البصرة',this)">مركز البصرة</button><button onclick="filterTeams('الزبير',this)">الزبير</button><button onclick="filterTeams('أبو الخصيب',this)">أبو الخصيب</button><button onclick="filterTeams('أبي صخير',this)">أبي صخير</button></div>
-<div id="teams-home">جاري تحميل الفرق...</div>
-</div>
-<div id="homePlayersView" style="display:none">
-<div class="search"><span>🔍</span><input id="searchPlayer" placeholder="ابحث عن لاعب أو فريق..." oninput="doSearchPlayer(this.value)"></div>
-<div class="filters"><button class="active" onclick="filterPlayers('all',this)">الكل</button><button onclick="filterPlayers('مهاجم',this)">مهاجم</button><button onclick="filterPlayers('وسط',this)">وسط</button><button onclick="filterPlayers('دفاع',this)">دفاع</button><button onclick="filterPlayers('حارس مرمى',this)">حارس مرمى</button></div>
-<div id="players-home">جاري تحميل اللاعبين...</div>
-</div>
-</div>
-
-<div id="page-matches" class="page">
-<div style="padding:14px 16px 0"><h2 style="margin:0;font-size:18px">⚽ المباريات والمواعيد والنتائج</h2></div>
-<div class="search"><span>🔍</span><input placeholder="ابحث باسم الفريق أو البطولة..." oninput="doSearchMatch(this.value)"></div>
-<div class="filters"><button class="active" onclick="filterMatches('all',this)">الكل</button><button onclick="filterMatches('مباشر',this)">مباشر الآن</button><button onclick="filterMatches('قادمة',this)">المباريات القادمة</button><button onclick="filterMatches('انتهت',this)">النتائج</button></div>
-<div class="filters"><button class="active" onclick="filterTeams('all',this)">الكل</button><button onclick="filterTeams('مركز البصرة',this)">مركز البصرة</button><button onclick="filterTeams('الزبير',this)">الزبير</button><button onclick="filterTeams('أبو الخصيب',this)">أبو الخصيب</button></div>
-<div id="matches-all">جاري تحميل المباريات...</div>
-</div>
-
-<div id="page-tournaments" class="page">
-<div style="padding:14px 16px 0"><h2 style="margin:0;font-size:18px">🏆 البطولات</h2></div>
-<div class="tour-tab"><button id="tourStandBtn" class="active" onclick="showTourTab('stand')">الترتيب والنقاط</button><button onclick="showTourTab('tours')">البطولات والدوريات</button><button onclick="showTourTab('scorers')">الهدافون والنجوم</button></div>
-<div id="tourStandView">
-<div style="display:flex;gap:8px;padding:0 16px;overflow-x:auto"><button class="btn-gold" style="white-space:nowrap;width:auto;padding:10px 16px" onclick="filterStand('all',this)">بطولة كأس ابي صخير 2</button><button class="btn-blue" style="white-space:nowrap;width:auto;padding:10px 16px" onclick="filterStand('all',this)">بطولة الشهيد جليل الاسدي والـ ...</button></div>
-<div class="card" style="margin:12px 16px"><div id="standings">جاري تحميل الترتيب...</div></div>
-</div>
-<div id="tourToursView" style="display:none">
-<div class="card" style="margin:12px 16px"><b>➕ اضافة بطولة جديدة</b><input id="tourName" placeholder="اسم البطولة"><input id="tourDesc" placeholder="وصف البطولة"><button class="btn-gold" onclick="addTournament()">➕ اضافة بطولة</button><div id="tourMsg" style="margin-top:8px;color:#D4AF37"></div></div>
-<div id="tournaments" style="padding:0 16px">جاري تحميل البطولات...</div>
-</div>
-<div id="tourScorersView" style="display:none"><div id="scorersList"></div></div>
-</div>
-
-<div id="page-teams" class="page">
-<div class="tabs"><button class="active">الفرق الشهرة</button><button onclick="showPage('home',document.querySelectorAll('.bottom button')[0]);showHomeTab('players')">اللاعبون والنجوم</button></div>
-<div class="add-team" onclick="openAddTeam()">➕ أضف فريقك في البصرة (بانتظار موافقة الإدارة)</div>
-<div id="teams-all">جاري تحميل الفرق...</div>
-</div>
-
-<div id="page-settings" class="page">
-<div class="section"><h2 style="margin:0">⚙️ الإدارة</h2>
-<div class="card"><div id="profileBox"></div><div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #223"><span>🌍 اللغة</span><span>العربية</span></div><div style="display:flex;justify-content:space-between;padding:10px 0"><span>🛡️ وضع الادمن</span><span id="adminStatus">❌ غير مفعل</span></div><button class="btn-gold" onclick="location.reload()">🔄 تحديث البيانات</button><button class="btn-blue" onclick="logout()">🚪 تسجيل خروج</button></div>
-<div class="card"><b>🛡️ لوحة الادمن - الكود: 1234</b><input id="adminCode" type="password" placeholder="كود الادمن - 1234"><button class="btn-gold" onclick="enableAdmin()">🔓 تفعيل وضع الادمن</button><button class="btn-blue" onclick="disableAdmin()">🔒 ايقاف وضع الادمن</button><div id="adminMsg" style="margin-top:8px;color:#D4AF37;text-align:center"></div><button class="btn-blue" onclick="showPendingAll()">📩 عرض كل الطلبات المعلقة</button><div id="pendingList" style="margin-top:10px"></div></div>
-</div>
-</div>
-
-<div class="bottom">
-<button class="active" onclick="showPage('home',this)"><span>🏠</span>الرئيسية</button>
-<button onclick="showPage('matches',this)"><span>⚽</span>المباريات</button>
-<button onclick="showPage('tournaments',this)"><span>🏆</span>البطولات</button>
-<button onclick="showPage('teams',this)"><span>👥</span>الفرق</button>
-<button onclick="showPage('settings',this)"><span>⚙️</span>الإدارة</button>
-</div>
-
-<!-- Modals -->
+<div id="loginScreen" class="login"><img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37"><h1 style="margin:16px 0 8px">منصة أبي صخير الرياضية</h1><p style="color:#8A9AB5;line-height:1.7;font-size:14px">أهلاً بيك 👋<br>سجل دخول وشوف فرق منطقتك</p><button class="btn-google" onclick="loginWithGoogle()">G تسجيل الدخول بـ Google</button><button class="btn-blue" onclick="enterAsGuest()">👋 دخول كضيف - شوف الفرق بدون تسجيل</button><div id="loginMsg" style="margin-top:12px;color:#FFD700;font-size:13px"></div></div>
+<div class="top"><div class="top-row"><div style="display:flex;gap:10px;align-items:center"><div class="bell">22</div><h1>منصة أبي صخير الرياضية</h1></div><img src="28E20615-26B0-463A-A6CA-7C5908A084B1.PNG"></div></div>
+<div id="page-home" class="page active"><div class="tabs"><button id="tabTeamsBtn" class="active" onclick="showHomeTab('teams')">الفرق الشهرة</button><button id="tabPlayersBtn" onclick="showHomeTab('players')">اللاعبون والنجوم</button></div><div id="homeTeamsView"><div class="search"><span>🔍</span><input placeholder="ابحث عن نادٍ أو مدينة..." oninput="doSearchTeam(this.value)"><span onclick="openNews()" style="cursor:pointer">🔔</span></div><div class="add-team" onclick="openAddTeam()">➕ أضف فريقك في البصرة (بانتظار موافقة الإدارة)</div><div class="filters"><button class="active" onclick="filterTeams('all',this)">الكل</button><button onclick="filterTeams('مركز البصرة',this)">مركز البصرة</button><button onclick="filterTeams('الزبير',this)">الزبير</button><button onclick="filterTeams('أبو الخصيب',this)">أبو الخصيب</button><button onclick="filterTeams('أبي صخير',this)">أبي صخير</button></div><div id="teams-home">جاري تحميل الفرق...</div></div><div id="homePlayersView" style="display:none"><div class="search"><span>🔍</span><input placeholder="ابحث عن لاعب أو فريق..." oninput="doSearchPlayer(this.value)"></div><div class="filters"><button class="active" onclick="filterPlayers('all',this)">الكل</button><button onclick="filterPlayers('مهاجم',this)">مهاجم</button><button onclick="filterPlayers('وسط',this)">وسط</button><button onclick="filterPlayers('دفاع',this)">دفاع</button><button onclick="filterPlayers('حارس مرمى',this)">حارس مرمى</button></div><div id="players-home">جاري تحميل اللاعبين...</div></div></div>
+<div id="page-matches" class="page"><div style="padding:14px 16px 0"><h2 style="margin:0;font-size:18px">⚽ المباريات والمواعيد والنتائج</h2></div><div class="search"><span>🔍</span><input placeholder="ابحث باسم الفريق أو البطولة..." oninput="doSearchMatch(this.value)"></div><div class="filters"><button class="active" onclick="filterMatches('all',this)">الكل</button><button onclick="filterMatches('مباشر',this)">مباشر الآن</button><button onclick="filterMatches('قادمة',this)">المباريات القادمة</button><button onclick="filterMatches('انتهت',this)">النتائج</button></div><div id="matches-all">جاري تحميل المباريات...</div></div>
+<div id="page-tournaments" class="page"><div style="padding:14px 16px 0"><h2 style="margin:0;font-size:18px">🏆 البطولات</h2></div><div class="tour-tab"><button id="tourStandBtn" class="active" onclick="showTourTab('stand')">الترتيب والنقاط</button><button onclick="showTourTab('tours')">البطولات والدوريات</button><button onclick="showTourTab('scorers')">الهدافون والنجوم</button></div><div id="tourStandView"><div class="card" style="margin:12px 16px"><div id="standings">جاري تحميل الترتيب...</div></div></div><div id="tourToursView" style="display:none"><div class="card" style="margin:12px 16px"><b>➕ اضافة بطولة جديدة</b><input id="tourName" placeholder="اسم البطولة"><input id="tourDesc" placeholder="وصف البطولة"><button class="btn-gold" onclick="addTournament()">➕ اضافة بطولة</button><div id="tourMsg" style="margin-top:8px;color:#D4AF37"></div></div><div id="tournaments" style="padding:0 16px">جاري تحميل البطولات...</div></div><div id="tourScorersView" style="display:none"><div id="scorersList"></div></div></div>
+<div id="page-teams" class="page"><div class="tabs"><button class="active">الفرق الشهرة</button><button onclick="showPage('home',document.querySelectorAll('.bottom button')[0]);showHomeTab('players')">اللاعبون والنجوم</button></div><div class="add-team" onclick="openAddTeam()">➕ أضف فريقك في البصرة (بانتظار موافقة الإدارة)</div><div id="teams-all">جاري تحميل الفرق...</div></div>
+<div id="page-settings" class="page"><div style="padding:14px 16px"><h2 style="margin:0">⚙️ الإدارة</h2><div class="card"><div id="profileBox"></div><div style="display:flex;justify-content:space-between;padding:10px 0"><span>🛡️ وضع الادمن</span><span id="adminStatus">❌ غير مفعل</span></div><button class="btn-gold" onclick="location.reload()">🔄 تحديث البيانات</button><button class="btn-blue" onclick="logout()">🚪 تسجيل خروج</button></div><div class="card"><b>🛡️ لوحة الادمن - الكود: 1234</b><input id="adminCode" type="password" placeholder="كود الادمن - 1234"><button class="btn-gold" onclick="enableAdmin()">🔓 تفعيل وضع الادمن</button><button class="btn-blue" onclick="disableAdmin()">🔒 ايقاف وضع الادمن</button><div id="adminMsg" style="margin-top:8px;color:#D4AF37;text-align:center"></div><button class="btn-blue" onclick="showPendingAll()">📩 عرض كل الطلبات المعلقة</button><div id="pendingList" style="margin-top:10px"></div></div></div></div>
+<div class="bottom"><button class="active" onclick="showPage('home',this)"><span>🏠</span>الرئيسية</button><button onclick="showPage('matches',this)"><span>⚽</span>المباريات</button><button onclick="showPage('tournaments',this)"><span>🏆</span>البطولات</button><button onclick="showPage('teams',this)"><span>👥</span>الفرق</button><button onclick="showPage('settings',this)"><span>⚙️</span>الإدارة</button></div>
 <div id="newsModal" class="modal" onclick="if(event.target==this) closeNews()"><div class="modal-box"><div style="display:flex;justify-content:space-between"><h3 style="margin:0">🔔 الأخبار</h3><button onclick="closeNews()" style="background:none;border:none;color:#fff;font-size:20px">✕</button></div><div id="newsList" style="margin-top:10px">جاري تحميل الأخبار...</div></div></div>
 <div id="addPlayerModal" class="modal" onclick="if(event.target==this) closeAddPlayer()"><div class="modal-box"><h3>➕ اضافة لاعب</h3><img id="photoPreview" class="photo-preview" src="https://via.placeholder.com/90?text=MS"><label style="display:block;text-align:center;background:#1A3A5E;border:1px dashed #D4AF37;color:#D4AF37;padding:14px;border-radius:14px;font-weight:800;cursor:pointer;margin-top:8px">📸 اختار صورة<input type="file" id="pFile" accept="image/*" style="display:none" onchange="previewPhoto(this,'player')"></label><input id="pName" placeholder="اسم اللاعب *"><input id="pNumber" type="number" placeholder="رقم اللاعب"><input id="pAge" type="number" placeholder="العمر"><input id="pTeam" placeholder="الفريق"><select id="pPosition"><option>حارس مرمى</option><option>مهاجم</option><option>وسط</option><option>دفاع</option></select><button class="btn-gold" onclick="addPlayerRequest()">📩 ارسال طلب لاعب</button><div id="pMsg" style="margin-top:8px;color:#D4AF37;text-align:center"></div></div></div>
 <div id="addCoachModal" class="modal" onclick="if(event.target==this) closeAddCoach()"><div class="modal-box"><h3>🧑‍🏫 اضافة مدرب</h3><img id="coachPhotoPreview" class="photo-preview" src="https://via.placeholder.com/90?text=C"><label style="display:block;text-align:center;background:#1A3A5E;border:1px dashed #D4AF37;color:#D4AF37;padding:14px;border-radius:14px;font-weight:800;cursor:pointer;margin-top:8px">📸 اختار صورة المدرب<input type="file" id="cFile" accept="image/*" style="display:none" onchange="previewPhoto(this,'coach')"></label><input id="cName" placeholder="اسم المدرب *"><input id="cAge" type="number" placeholder="العمر"><input id="cTeam" placeholder="الفريق"><input id="cExp" placeholder="الخبرة"><select id="cStyle"><option>مدرب رئيسي</option><option>مساعد مدرب</option><option>مدرب حراس</option><option>مدرب لياقة</option></select><button class="btn-gold" onclick="addCoachRequest()">📩 ارسال طلب مدرب</button><div id="cMsg" style="margin-top:8px;color:#D4AF37;text-align:center"></div></div></div>
 <div id="teamDetailModal" class="modal" onclick="if(event.target==this) closeTeamDetail()"><div class="modal-box"><div style="display:flex;justify-content:space-between"><h3 id="teamDetailTitle" style="margin:0">الفريق</h3><button onclick="closeTeamDetail()" style="background:none;border:none;color:#fff;font-size:20px">✕</button></div><div style="display:flex;gap:8px;margin-top:10px;background:#0A1628;padding:4px;border-radius:14px"><button id="tabPlayersBtn" style="flex:1;background:#D4AF37;color:#000;border:none;padding:10px;border-radius:10px;font-weight:800" onclick="showTeamTab('players')">👤 اللاعبين</button><button id="tabCoachesBtn" style="flex:1;background:transparent;color:#aaa;border:none;padding:10px;border-radius:10px;font-weight:800" onclick="showTeamTab('coaches')">🧑‍🏫 المدربين</button></div><div id="teamPlayersBox"></div><div id="teamCoachesBox" style="display:none"></div><button class="btn-gold" onclick="openAddPlayerForTeam()">➕ اضافة لاعب لهذا الفريق</button><button class="btn-blue" onclick="openAddCoachForTeam()">🧑‍🏫 اضافة مدرب لهذا الفريق</button></div></div>
 <div id="addTeamModal" class="modal" onclick="if(event.target==this) closeAddTeam()"><div class="modal-box"><h3>➕ اضافة فريق</h3><input id="teamName" placeholder="اسم الفريق"><input id="teamCity" placeholder="المنطقة - مثال: أبي صخير"><input id="teamPhone" placeholder="رقم الكابتن (اختياري)"><button class="btn-gold" onclick="addTeamRequest()">🚀 ارسال طلب اضافة فريق</button><div id="teamMsg" style="margin-top:8px;color:#D4AF37"></div></div></div>
-
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script>
 function showToast(t){var el=document.getElementById('toast');el.innerText=t;el.style.display='block';setTimeout(function(){el.style.display='none'},2200);}
-var firebaseConfig={apiKey:"AIzaSyDy_DkWbrkNxuMLWOgexeV3__Ms_MGap3E",authDomain:"almanasa-75ae9.firebaseapp.com",projectId:"almanasa-75ae9",storageBucket:"almanasa-75ae9.firebasestorage.app",messagingSenderId:"116207646306",appId:"1:116207646306:web:53a4b8945d0bff1200433b"};
+// === فيرباس واحد: فيرباس صديقك alam-abu-skhair ===
+var firebaseConfig={apiKey:"AIzaSyDORji10SDCtBGlCN_nWadiOkKwSvyyCIQ",authDomain:"alam-abu-skhair.firebaseapp.com",projectId:"alam-abu-skhair",storageBucket:"alam-abu-skhair.firebasestorage.app",messagingSenderId:"1007124070567",appId:"1:1007124070567:web:049085f0711a6ac3af9b82"};
 firebase.initializeApp(firebaseConfig);
 var db=firebase.firestore();var auth=firebase.auth();auth.languageCode='ar';
 var tempPhoto="",tempCoachPhoto="",currentTeam="",currentUser=null;
@@ -181,7 +100,7 @@ var isAdmin=localStorage.getItem('isAdmin')==='1';
 var allTeams=[],allPlayers=[],allMatches=[];
 var teamFilter='all',playerFilter='all',matchFilter='all';
 function delBtnHtml(type,id,name){if(!isAdmin) return "";return "<button class='del-btn' onclick=\"event.stopPropagation(); deleteItem('"+type+"','"+id+"','"+(name||'').replace(/'/g,'')+"')\">🗑️ حذف</button>";}
-function enableAdmin(){var code=document.getElementById('adminCode').value;if(code!=="1234"){document.getElementById('adminMsg').innerText="❌ الكود غلط";return;}isAdmin=true;localStorage.setItem('isAdmin','1');document.getElementById('adminMsg').innerText="✅ تم تفعيل وضع الادمن";document.getElementById('adminStatus').innerHTML="✅ مفعل";loadMatches();loadTeams();loadPlayers();loadTournaments();showToast("وضع الادمن مفعل 🛡️");}
+function enableAdmin(){var code=document.getElementById('adminCode').value;if(code!=="1234"){document.getElementById('adminMsg').innerText="❌ الكود غلط";return;}isAdmin=true;localStorage.setItem('isAdmin','1');document.getElementById('adminMsg').innerText="✅ تم تفعيل وضع الادمن";document.getElementById('adminStatus').innerText="✅ مفعل";loadMatches();loadTeams();loadPlayers();loadTournaments();showToast("وضع الادمن مفعل 🛡️");}
 function disableAdmin(){isAdmin=false;localStorage.removeItem('isAdmin');document.getElementById('adminMsg').innerText="تم ايقاف وضع الادمن";document.getElementById('adminStatus').innerText="❌ غير مفعل";loadMatches();loadTeams();loadPlayers();loadTournaments();}
 if(isAdmin){setTimeout(function(){var s=document.getElementById('adminStatus');if(s) s.innerText="✅ مفعل";},500);}
 async function deleteItem(type,id,name){if(!isAdmin){alert("فعل وضع الادمن اولاً");return;}if(!confirm("متأكد تريد تحذف "+(name||"هذا العنصر")+" ؟")) return;try{if(type==='player'){try{await db.collection("Players").doc(id).delete();}catch(e){await db.collection("players").doc(id).delete();}}else if(type==='team'){try{await db.collection("Teams").doc(id).delete();}catch(e){await db.collection("teams").doc(id).delete();}}else if(type==='tournament'){try{await db.collection("Tournaments").doc(id).delete();}catch(e){await db.collection("tournaments").doc(id).delete();}}else if(type==='match'){try{await db.collection("Matches").doc(id).delete();}catch(e){await db.collection("matches").doc(id).delete();}}showToast("✅ تم الحذف");loadMatches();loadTeams();loadPlayers();loadTournaments();}catch(e){alert("❌ "+e.message);}}
@@ -195,7 +114,6 @@ auth.getRedirectResult().then(function(r){if(r&&r.user){currentUser=r.user;docum
 function showPage(name,btn){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.bottom button').forEach(function(b){b.classList.remove('active')});if(btn) btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
 function showHomeTab(t){document.getElementById('homeTeamsView').style.display=t==='teams'?'block':'none';document.getElementById('homePlayersView').style.display=t==='players'?'block':'none';document.getElementById('tabTeamsBtn').classList.toggle('active',t==='teams');document.getElementById('tabPlayersBtn').classList.toggle('active',t==='players');}
 function showTourTab(t){document.getElementById('tourStandView').style.display=t==='stand'?'block':'none';document.getElementById('tourToursView').style.display=t==='tours'?'block':'none';document.getElementById('tourScorersView').style.display=t==='scorers'?'block':'none';if(t==='scorers') loadScorers();}
-function filterStand(f,btn){loadStandings();}
 function openNews(){document.getElementById('newsModal').classList.add('open');loadNews();}
 function closeNews(){document.getElementById('newsModal').classList.remove('open');}
 function openAddPlayer(team){if(!requireLogin()) return;if(team){document.getElementById('pTeam').value=team;}document.getElementById('addPlayerModal').classList.add('open');}
@@ -213,24 +131,23 @@ function doSearchTeam(q){q=(q||"").trim();if(!q){renderTeams();return;}var list=
 function doSearchPlayer(q){q=(q||"").trim();if(!q){renderPlayers();return;}var list=allPlayers.filter(function(p){return (p.data.name||"").includes(q)||(p.data.team||"").includes(q)});renderPlayerList(list);}
 function doSearchMatch(q){q=(q||"").trim();if(!q){renderMatches();return;}var list=allMatches.filter(function(m){return JSON.stringify(m.data).includes(q)});renderMatchList(list);}
 function shortName(name){name=name||"فريق";var parts=name.split(" ");if(parts.length>=2) return parts[0].slice(0,3)+" "+parts[1].slice(0,3);return name.slice(0,3);}
-function teamCard(x,id){var n=(x.name||"فريق").replace(/'/g,"");var coach=x.coach||x.coachName||x.trainer||"غير محدد";var city=x.city||x.location||"مركز البصرة";var logo=x.logo||x.image||x.photo||"";var pts=x.points||x.pts||0;var logoHtml=logo?"<img src='"+logo+"'>":shortName(x.name);return "<div class='team-card' onclick=\"openTeamDetail('"+n+"')\"><div class='logo'>"+logoHtml+"</div><div class='info'><b>"+x.name+"</b><span>مركز البصرة • دوري البصرة للفرق الشعبية</span><span>المدرب: "+coach+" • الملعب: ملعب "+city+"</span></div><div class='cup'><div>🏆</div><span>"+pts+"</span></div></div>"+delBtnHtml('team',id,x.name);}
+function teamCard(x,id){var n=(x.name||"فريق").replace(/'/g,"");var coach=x.coach||x.coachName||x.trainer||"غير محدد";var city=x.city||x.location||"مركز البصرة";var logo=x.logo||x.image||x.photo||"";var pts=x.points||x.pts||0;var logoHtml=logo?"<img src='"+logo+"'>":shortName(x.name);return "<div class='team-card' onclick=\"openTeamDetail('"+n+"')\"><div class='logo'>"+logoHtml+"</div><div class='info'><b>"+x.name+"</b><span>مركز البصرة • دوري البصرة للفرق الشعبية</span><span>المدرب: "+coach+" • الملعب: ملعب "+city+"</span></div><div style='text-align:center'><div>🏆</div><span style='color:#D4AF37;font-weight:800'>"+pts+"</span></div></div>"+delBtnHtml('team',id,x.name);}
 function renderTeamList(list){var html=list.length?list.map(function(t){return teamCard(t.data,t.id)}).join(""):"<div class='card' style='text-align:center;color:#8A9AB5'>لا توجد فرق</div>";var h=document.getElementById('teams-home');if(h) h.innerHTML=html;var a=document.getElementById('teams-all');if(a) a.innerHTML=html;}
 function renderTeams(){var list=teamFilter==='all'?allTeams:allTeams.filter(function(t){var c=(t.data.city||t.data.location||"").toString();return c.includes(teamFilter)||teamFilter.includes(c)||(teamFilter==='أبي صخير'&&c.includes('صخير'));});renderTeamList(list);}
 function filterTeams(f,btn){teamFilter=f;if(btn){var p=btn.parentElement;p.querySelectorAll('button').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');}renderTeams();}
-function playerCard(x,id){var photo=x.photo||x.image||"";var goals=x.goals||x.goal||0;var assists=x.assists||x.assist||0;var matches=x.matches||x.games||0;var rating=x.rating||x.rate||x.score||"8.0";var num=x.number||x.jersey||"-";return "<div class='player-card'><div class='num'>"+num+"</div><div class='info'><b>"+(x.name||"لاعب")+"</b><span>مدرسة النوارس ابي صخير • "+(x.position||"لاعب")+"</span><span class='gold'>"+goals+" هدف • "+assists+" تمريرة • "+matches+" مباراة</span></div><div class='rate'>⭐ "+rating+"</div></div>"+delBtnHtml('player',id,x.name);}
+function playerCard(x,id){var goals=x.goals||x.goal||0;var assists=x.assists||x.assist||0;var matches=x.matches||x.games||0;var rating=x.rating||x.rate||x.score||"8.0";var num=x.number||x.jersey||"-";return "<div class='player-card'><div class='num'>"+num+"</div><div class='info'><b>"+(x.name||"لاعب")+"</b><span>مدرسة النوارس ابي صخير • "+(x.position||"لاعب")+"</span><span class='gold'>"+goals+" هدف • "+assists+" تمريرة • "+matches+" مباراة</span></div><div class='rate'>⭐ "+rating+"</div></div>"+delBtnHtml('player',id,x.name);}
 function renderPlayerList(list){var html=list.length?list.map(function(p){return playerCard(p.data,p.id)}).join(""):"<div class='card' style='text-align:center;color:#8A9AB5'>لا يوجد لاعبين</div>";var h=document.getElementById('players-home');if(h) h.innerHTML=html;}
 function renderPlayers(){var list=playerFilter==='all'?allPlayers:allPlayers.filter(function(p){var pos=(p.data.position||"").toString();if(playerFilter==='حارس مرمى') return pos.includes('حارس');if(playerFilter==='مهاجم') return pos.includes('مهاجم')||pos.includes('هجوم');if(playerFilter==='وسط') return pos.includes('وسط');if(playerFilter==='دفاع') return pos.includes('دفاع');return true;});renderPlayerList(list);}
 function filterPlayers(f,btn){playerFilter=f;if(btn){var p=btn.parentElement;p.querySelectorAll('button').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');}renderPlayers();}
 async function openTeamDetail(teamName){currentTeam=teamName;document.getElementById('teamDetailTitle').innerText="⚽ "+teamName;document.getElementById('teamDetailModal').classList.add('open');showTeamTab('players');try{var pSnap=await db.collection("Players").where("team","==",teamName).get();if(pSnap.empty) pSnap=await db.collection("players").where("team","==",teamName).get();var players=pSnap.docs.map(function(d){return d.data()});if(!players.length) players=allPlayers.filter(function(p){return (p.data.team||p.data.teamName)==teamName}).map(function(p){return p.data});var pHtml=!players.length?"<div style='text-align:center;color:#8A9AB5;padding:14px'>لا يوجد لاعبين بعد</div>":players.map(function(x){return playerCard(x,'')}).join("");var team=allTeams.find(function(t){return t.data.name===teamName});var coachName=team?(team.data.coach||team.data.coachName||team.data.trainer||"غير محدد"):"غير محدد";var cHtml="<div class='card'><b>"+coachName+"</b><br><span style='font-size:12px;color:#8A9AB5'>مدرب رئيسي - "+teamName+"</span></div>";document.getElementById('teamPlayersBox').innerHTML=pHtml;document.getElementById('teamCoachesBox').innerHTML=cHtml;}catch(e){document.getElementById('teamPlayersBox').innerHTML="تعذر تحميل لاعبين الفريق";}}
 async function loadNews(){var el=document.getElementById('newsList');try{var snap=await db.collection("NewsArticle").limit(20).get();if(snap.empty) snap=await db.collection("news").limit(20).get();if(snap.empty){el.innerHTML="لا توجد أخبار حالياً";return;}el.innerHTML=snap.docs.map(function(d){var x=d.data();return "<div style='padding:12px 0;border-bottom:1px solid #223'><b>"+(x.title||"خبر")+"</b><br><span style='color:#8A9AB5;font-size:13px'>"+(x.description||x.content||x.text||"").slice(0,150)+"</span></div>";}).join("");}catch(e){el.innerHTML="تعذر تحميل الأخبار";}}
-function matchCard(x,id){var home=x.homeTeam||x.team1||x.teamA||x.home||x.home_team||"فريق";var away=x.awayTeam||x.team2||x.teamB||x.away||x.away_team||"فريق";var score=(x.homeScore!=null||x.awayScore!=null)?(x.homeScore||0)+" - "+(x.awayScore||0):"VS";var tour=x.tournament||x.league||"بطولة كأس ابي صخير 2";return "<div class='match-card'><div class='head'><span>🏆 "+tour+" • الاخيرة</span><span style='background:#D4AF37;color:#000;padding:3px 10px;border-radius:12px;font-weight:800'>00:00</span></div><div class='vs'><div class='vs-team'><div class='c'>"+(home.slice(0,2))+"</div><b>"+home+"</b><span>قريبا</span></div><div class='vs-mid'>"+score+"<span>قريبا</span></div><div class='vs-team'><div class='c'>"+(away.slice(0,2))+"</div><b>"+away+"</b><span>قريبا</span></div></div><div style='font-size:12px;color:#8A9AB5;text-align:center'>📍 لم يحدد بعد • مركز البصرة</div>"+(isAdmin?"<button class='del-btn' onclick=\"deleteItem('match','"+id+"','مباراة')\">🗑️ حذف</button>":"")+"</div>";}
+function matchCard(x,id){var home=x.homeTeam||x.team1||x.teamA||x.home||x.home_team||"فريق";var away=x.awayTeam||x.team2||x.teamB||x.away||x.away_team||"فريق";var score=(x.homeScore!=null||x.awayScore!=null)?(x.homeScore||0)+" - "+(x.awayScore||0):"VS";var tour=x.tournament||x.league||"بطولة كأس ابي صخير 2";return "<div class='match-card'><div style='display:flex;justify-content:space-between;font-size:12px;color:#D4AF37'><span>🏆 "+tour+"</span><span style='background:#D4AF37;color:#000;padding:3px 10px;border-radius:12px;font-weight:800'>00:00</span></div><div class='vs'><div class='vs-team'><div class='c'>"+(home.slice(0,2))+"</div><b>"+home+"</b><span>قريبا</span></div><div class='vs-mid'>"+score+"<span>قريبا</span></div><div class='vs-team'><div class='c'>"+(away.slice(0,2))+"</div><b>"+away+"</b><span>قريبا</span></div></div><div style='font-size:12px;color:#8A9AB5;text-align:center'>📍 لم يحدد بعد • مركز البصرة</div>"+(isAdmin?"<button class='del-btn' onclick=\"deleteItem('match','"+id+"','مباراة')\">🗑️ حذف</button>":"")+"</div>";}
 function renderMatchList(list){var html=list.length?list.map(function(m){return matchCard(m.data,m.id)}).join(""):"<div class='card' style='text-align:center;color:#8A9AB5'>لا توجد مباريات</div>";var a=document.getElementById('matches-all');if(a) a.innerHTML=html;}
 function renderMatches(){var list=matchFilter==='all'?allMatches:allMatches.filter(function(m){var s=(m.data.status||"").toString();if(matchFilter==='مباشر') return s.includes('مباشر')||m.data.isLive;if(matchFilter==='قادمة') return s.includes('قادمة')||s.includes('القادمة')||s==="";if(matchFilter==='انتهت') return s.includes('انتهت')||s.includes('النتيجة')||m.data.homeScore!=null;return true;});renderMatchList(list);}
 function filterMatches(f,btn){matchFilter=f;if(btn){var p=btn.parentElement;p.querySelectorAll('button').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');}renderMatches();}
-async function loadMatches(){try{var snap=await db.collection("Matches").limit(20).get();if(snap.empty) snap=await db.collection("matches").limit(20).get();allMatches=snap.docs.map(function(d){return {id:d.id,data:d.data()}});if(!allMatches.length) allMatches=[{id:'demo',data:{homeTeam:'شباب الطويل',awayTeam:'القادسية ابي صخير',tournament:'بطولة كأس ابي صخير 2'}}];renderMatches();}catch(e){allMatches=[{id:'demo',data:{homeTeam:'شباب الطويل',awayTeam:'القادسية ابي صخير'}}];renderMatches();}}
-async function loadTeams(){try{var snap=await db.collection("Teams").limit(30).get();if(snap.empty) snap=await db.collection("teams").limit(30).get();allTeams=snap.docs.map(function(d){return {id:d.id,data:d.data()}});if(!allTeams.length) allTeams=[{id:'1',data:{name:'نجوم الغدير',city:'أبي صخير',coach:'محمد حسن',points:0}},{id:'2',data:{name:'الامجاد ابو صخير',city:'مركز البصرة',coach:'حيدر مهند',points:0}}];renderTeams();loadStandings();renderStatus();}catch(e){renderTeams();}}
-function renderStatus(){var el=document.getElementById('statusRow');if(!el) return;el.innerHTML="<div class='status-card'><div class='st'><b>✅ نجوم الغدير</b><span>الهارة • تمت الموافقة ✓</span><span>تمت الموافقة ونشر الفريق</span></div></div><div class='status-card'><div class='st'><b>❌ ظل</b><span style='color:#FF6B6B'>مركز البصرة • مرفوض</span><span>لم يستوف البيانات المطلوبة</span></div></div>";}
-async function loadPlayers(){try{var snap=await db.collection("Players").limit(50).get();if(snap.empty) snap=await db.collection("players").limit(50).get();allPlayers=snap.docs.map(function(d){return {id:d.id,data:d.data()}});if(!allPlayers.length) allPlayers=[{id:'1',data:{name:'محمد عباس',position:'مهاجم',team:'مدرسة النوارس',age:19,number:99,goals:9,assists:2,matches:32,rating:'8.0'}}];renderPlayers();}catch(e){renderPlayers();}}
+async function loadMatches(){try{var snap=await db.collection("Matches").limit(20).get();if(snap.empty) snap=await db.collection("matches").limit(20).get();allMatches=snap.docs.map(function(d){return {id:d.id,data:[STRIPPED] allMatches=[{id:'demo',data:{homeTeam:'شباب الطويل',awayTeam:'القادسية ابي صخير',tournament:'بطولة كأس ابي صخير 2'}}];renderMatches();}catch(e){allMatches=[{id:'demo',data:{homeTeam:'شباب الطويل',awayTeam:'القادسية ابي صخير'}}];renderMatches();}}
+async function loadTeams(){try{var snap=await db.collection("Teams").limit(30).get();if(snap.empty) snap=await db.collection("teams").limit(30).get();allTeams=snap.docs.map(function(d){return {id:d.id,data:[STRIPPED] allTeams=[{id:'1',data:{name:'نجوم الغدير',city:'أبي صخير',coach:'محمد حسن',points:0}}];renderTeams();loadStandings();}catch(e){renderTeams();}}
+async function loadPlayers(){try{var snap=await db.collection("Players").limit(50).get();if(snap.empty) snap=await db.collection("players").limit(50).get();allPlayers=snap.docs.map(function(d){return {id:d.id,data:[STRIPPED] allPlayers=[{id:'1',data:{name:'محمد عباس',position:'مهاجم',team:'مدرسة النوارس',age:19,number:99,goals:9,assists:2,matches:32,rating:'8.0'}}];renderPlayers();}catch(e){renderPlayers();}}
 async function loadStandings(){var el=document.getElementById('standings');if(!el) return;try{var snap=await db.collection("standings").limit(20).get();if(!snap.empty){var rows=snap.docs.map(function(d){return d.data()}).sort(function(a,b){return (b.points||b.pts||0)-(a.points||a.pts||0)});el.innerHTML="<table><tr><th>#</th><th style='text-align:right'>الفريق</th><th>ل</th><th>ف</th><th>ت</th><th>خ</th><th>+/-</th><th>نقاط</th></tr>"+rows.map(function(x,i){var name=x.team||x.teamName||x.name||"";return "<tr><td><span class='rank'>"+(i+1)+"</span></td><td style='text-align:right'>"+name+"</td><td>"+(x.played||x.matches||x.l||0)+"</td><td>"+(x.won||x.wins||x.f||0)+"</td><td>"+(x.drawn||x.draws||x.t||0)+"</td><td>"+(x.lost||x.losses||x.kh||0)+"</td><td>0</td><td><b style='color:#D4AF37'>"+(x.points||x.pts||0)+"</b></td></tr>";}).join("")+"</table>";return;}}catch(e){}if(!allTeams.length){el.innerHTML="لا يوجد ترتيب";return;}var sorted=allTeams.slice().sort(function(a,b){return (b.data.points||b.data.pts||0)-(a.data.points||a.data.pts||0)});el.innerHTML="<table><tr><th>#</th><th style='text-align:right'>الفريق</th><th>ل</th><th>ف</th><th>ت</th><th>خ</th><th>+/-</th><th>نقاط</th></tr>"+sorted.map(function(t,i){var x=t.data;return "<tr><td><span class='rank'>"+(i+1)+"</span></td><td style='text-align:right'>"+(x.name||"")+"</td><td>"+(x.matches||x.played||0)+"</td><td>"+(x.wins||0)+"</td><td>"+(x.draws||0)+"</td><td>"+(x.losses||0)+"</td><td>0</td><td><b style='color:#D4AF37'>"+(x.points||x.pts||0)+"</b></td></tr>";}).join("")+"</table>";}
 function loadScorers(){var el=document.getElementById('scorersList');if(!el) return;var sorted=allPlayers.slice().sort(function(a,b){return (b.data.goals||0)-(a.data.goals||0)}).slice(0,10);el.innerHTML=sorted.map(function(p){return playerCard(p.data,p.id)}).join("")||"<div class='card'>لا يوجد هدافين</div>";}
 async function addPlayerRequest(){if(!requireLogin()) return;var name=document.getElementById('pName').value.trim();var number=document.getElementById('pNumber').value.trim();var age=document.getElementById('pAge').value.trim();var team=document.getElementById('pTeam').value.trim();var position=document.getElementById('pPosition').value;var msg=document.getElementById('pMsg');if(!name){msg.innerText="❌ اكتب اسم اللاعب";return;}if(!tempPhoto){msg.innerText="❌ اختار صورة اللاعب";return;}if(!team){msg.innerText="❌ اكتب اسم الفريق";return;}msg.innerText="جاري ارسال الطلب...";try{await db.collection("PlayerRequests").add({name:name,number:number||"-",age:age||"-",team:team,position:position,photo:tempPhoto,status:"pending",createdAt:new Date(),userName:currentUser.displayName||"",userEmail:currentUser.email||""});msg.innerText="✅ تم ارسال طلبك";document.getElementById('pName').value="";document.getElementById('pNumber').value="";document.getElementById('pAge').value="";document.getElementById('pTeam').value="";tempPhoto="";setTimeout(function(){closeAddPlayer();msg.innerText="";},1200);}catch(e){msg.innerText="❌ "+e.message;}}
